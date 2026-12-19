@@ -47,7 +47,13 @@ export function prerenderListing({ root, out, posts, cats, mainSite }) {
   // the featured image is this page's LCP
   const lcp = sorted[0] && sorted[0].featuredImage && sorted[0].featuredImage.src;
   if (lcp) h = h.replace("</head>", `<link rel="preload" as="image" href="${lcp}" fetchpriority="high" />\n</head>`);
-  h = h.replace('<main id="blogListing">', '<main id="blogListing" data-prerendered>');
+  // The post data (~800 KB) is only needed for search, filters and "Load more";
+  // blog.js fetches it once the page is idle. Keep the exact stamped URLs, in
+  // order (blogData.js must run first), and drop the blocking-bandwidth tags.
+  const dataSrcs = [...h.matchAll(/<script src="(data\/[^"]+\.js[^"]*)"[^>]*><\/script>\n?/g)].map(m => m[1]);
+  if (!dataSrcs.length) throw new Error("blog.html: no data/*.js scripts found");
+  h = h.replace(/<script src="data\/[^"]+\.js[^"]*"[^>]*><\/script>\n?/g, "");
+  h = h.replace('<main id="blogListing">', `<main id="blogListing" data-prerendered data-posts-src="${dataSrcs.join(" ")}">`);
   h = absolutizeLinks(h, mainSite);
 
   fs.writeFileSync(file, h);

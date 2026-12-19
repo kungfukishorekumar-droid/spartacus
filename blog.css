@@ -88,7 +88,7 @@ figure.bimg-fig figcaption{color:var(--muted);font-size:.82rem;margin-top:8px;te
 .post-body a:hover{color:#fff}
 .post-body strong{color:#fff}
 .toc{position:sticky;top:96px;background:linear-gradient(160deg,var(--panel),var(--ink));border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-.toc h4{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.1em;font-size:.76rem;color:var(--gold-2);margin-bottom:12px}
+.toc .toc-label{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.1em;font-size:.76rem;color:var(--gold-2);margin-bottom:12px}
 .toc a{display:block;color:var(--mist);font-size:.88rem;padding:5px 0;border-left:2px solid transparent;padding-left:10px;margin-left:-2px}
 .toc a:hover{color:var(--gold-2);border-color:var(--gold)}
 
@@ -134,7 +134,7 @@ figure.bimg-fig figcaption{color:var(--muted);font-size:.82rem;margin-top:8px;te
 
 /* ---- quick answer (AEO) + disclaimer ---- */
 .quick-answer{background:linear-gradient(160deg,rgba(233,196,90,.09),rgba(0,0,0,.25));border:1px solid rgba(233,196,90,.4);border-left:4px solid var(--gold);border-radius:14px;padding:18px 22px;margin:0 0 26px}
-.quick-answer h4{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.12em;font-size:.74rem;color:var(--gold-2);margin:0 0 8px}
+.quick-answer .qa-label{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.12em;font-size:.74rem;color:var(--gold-2);margin:0 0 8px}
 .quick-answer p{color:var(--mist);margin:0;font-size:1rem;line-height:1.7}
 .post-disclaimer{color:var(--muted);font-size:.78rem;margin-top:16px;font-style:italic}
 .blog-hero .hero-actions{justify-content:center;margin:0 0 26px}
@@ -304,7 +304,7 @@ figure.bimg-fig figcaption{color:var(--muted);font-size:.82rem;margin-top:8px;te
   border:1px solid rgba(233,196,90,.30);border-left:4px solid var(--gold);
   border-radius:14px;
 }
-.quick-answer h4{
+.quick-answer .qa-label{
   font-family:var(--font-head);text-transform:uppercase;letter-spacing:.16em;
   font-size:.7rem;color:var(--gold-2);margin:0 0 8px;
 }

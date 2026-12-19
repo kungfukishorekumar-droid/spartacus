@@ -23,20 +23,69 @@
   function featMini(p) { return R.featMini(p, FB); }
 
   /* ======================= LISTING PAGE ======================= */
+  /* On the blog host the listing is pre-rendered (tools/prerender-listing.mjs)
+     and ships WITHOUT the ~800 KB of post data: on a phone, downloading it
+     delayed the featured image by seconds, and re-rendering the finished
+     markup swapped that image and shifted the sections. The data is only
+     needed for search, filters and "Load more", so it loads once the page is
+     idle — or at once, if a reader reaches for one of those first, and that
+     action then runs as soon as it arrives. */
   function renderListing(root) {
+    var pre = root.hasAttribute("data-prerendered");
+    if (pre && !window.BLOG_POSTS) return lazyListing(root);
+    setupListing(root, pre);
+  }
+
+  function lazyListing(root) {
+    var srcs = (root.getAttribute("data-posts-src") || "").split(/\s+/).filter(Boolean);
+    var loading = null, ready = false;
+    function load() {
+      if (!loading) loading = srcs.reduce(function (chain, src) {
+        return chain.then(function () {
+          return new Promise(function (ok, fail) {
+            var s = document.createElement("script");
+            s.src = src; s.onload = ok; s.onerror = fail;
+            document.head.appendChild(s);
+          });
+        });
+      }, Promise.resolve()).then(function () {
+        if (!ready) { ready = true; setupListing(root, true); }
+      });
+      return loading;
+    }
+    // a click on a chip or "Load more", or typing in search, before the data
+    // is here: hold it, load, then replay it against the now-live listing
+    function intercept(e) {
+      if (ready) return;
+      var t = e.target, ctl = t.closest && t.closest("[data-cat],[data-sub],#blogMoreBtn");
+      var search = t.id === "blogSearchInput" && e.type === "input";
+      if (!ctl && !search) return;
+      if (ctl) { e.preventDefault(); e.stopPropagation(); }
+      load().then(function () {
+        if (ctl) ctl.click();
+        else t.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+    }
+    root.addEventListener("click", intercept, true);
+    root.addEventListener("input", intercept, true);
+    root.addEventListener("focusin", function (e) { if (e.target.id === "blogSearchInput") load(); });
+    function idle() { (window.requestIdleCallback || setTimeout)(function () { load(); }, { timeout: 4000 }); }
+    if (document.readyState === "complete") idle(); else window.addEventListener("load", idle);
+  }
+
+  function setupListing(root, pre) {
+    POSTS = R.sortPosts(window.BLOG_POSTS || []);
+    CATS = window.BLOG_CATEGORIES || [];
     var state = { cat: "all", sub: "all", q: "", shown: 12 };
 
-    // Hero credibility line: keep the guide count accurate as posts are added.
-    var heroCount = root.querySelector("#blogHeroCount");
-    if (heroCount) heroCount.textContent = POSTS.length;
-
-    // The build pre-renders this same markup (tools/prerender-listing.mjs);
-    // re-rendering it here is a no-op visually and wires up the interactivity.
-    root.querySelector("#blogFeatured").innerHTML = R.featuredBlock(POSTS, FB);
-
-    // category chips
+    if (!pre) {
+      // Hero credibility line: keep the guide count accurate as posts are added.
+      var heroCount = root.querySelector("#blogHeroCount");
+      if (heroCount) heroCount.textContent = POSTS.length;
+      root.querySelector("#blogFeatured").innerHTML = R.featuredBlock(POSTS, FB);
+      root.querySelector("#blogCats").innerHTML = R.catChips(CATS);
+    }
     var catBar = root.querySelector("#blogCats");
-    catBar.innerHTML = R.catChips(CATS);
 
     var subBar = root.querySelector("#blogSubs");
 
@@ -109,6 +158,7 @@
     var search = root.querySelector("#blogSearchInput");
     search.addEventListener("input", function () { state.q = search.value.trim(); renderGrid(); });
 
+    if (pre) return;            // first screen is already in the HTML
     renderSubs(); renderGrid();
 
     // Parent Guide + Chennai Martial Arts feature rows (if the sections exist)

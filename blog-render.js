@@ -141,7 +141,7 @@
       toc.push('<a href="#' + id + '">' + esc(text) + "</a>");
       return '<h2' + attrs.replace(/\s+id="[^"]*"/, "") + ' id="' + id + '">' + inner + "</h2>";
     });
-    var body = (p.quickAnswer ? '<div class="quick-answer"><h4>Quick Answer</h4><p>' + esc(p.quickAnswer) + "</p></div>" : "") + content;
+    var body = (p.quickAnswer ? '<div class="quick-answer"><p class="qa-label">Quick Answer</p><p>' + esc(p.quickAnswer) + "</p></div>" : "") + content;
 
     var rel = (p.relatedPosts || []).map(function (s) { return posts.filter(function (x) { return x.slug === s; })[0]; }).filter(Boolean);
 
@@ -179,7 +179,7 @@
         (p.updatedDate && p.updatedDate !== p.publishedDate ? "<i class=\"dot\"></i><span>Updated " + esc(fmtDate(p.updatedDate)) + "</span>" : "") + "<i class=\"dot\"></i><span>" + esc(p.readingTime || "") + "</span></div>",
       hero: blogImage(p.heroImage || p.featuredImage, { eager: true, style: "aspect-ratio:16/9" }, fb),
       body: body,
-      toc: toc.length >= 2 ? "<h4>On this page</h4>" + toc.join("") : "",
+      toc: toc.length >= 2 ? '<p class="toc-label">On this page</p>' + toc.join("") : "",
       faq: (p.faqs && p.faqs.length) ? "<h2>Frequently Asked Questions</h2>" + p.faqs.map(function (f) {
         return '<div class="faq-item"><button class="faq-q">' + esc(f.question) + '<span class="pm"></span></button><div class="faq-a"><p>' + esc(f.answer) + "</p></div></div>";
       }).join("") : "",
