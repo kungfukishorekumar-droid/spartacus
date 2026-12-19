@@ -2,6 +2,16 @@
 @font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton-400.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-style:normal;font-weight:200 700;font-display:swap;src:url(fonts/oswald.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter.woff2) format('woff2')}
+/* Metric-matched fallbacks. With font-display:swap a slow phone paints in a
+   system font first and swaps when the web font lands; without these the swap
+   changed line heights and widths and pushed whole sections down (CLS 0.12 on
+   the blog front page). Values computed from the font files (hhea metrics,
+   English-letter-weighted average width; caps for the two heading faces),
+   the same method next/font and Capsize use. Android has no Arial or Impact,
+   so the nearest Android system face is listed after it. */
+@font-face{font-family:'Inter Fallback';src:local('Arial'),local('Roboto'),local('Helvetica Neue'),local('Helvetica');size-adjust:107.48%;ascent-override:90.14%;descent-override:22.44%;line-gap-override:0%}
+@font-face{font-family:'Oswald Fallback';src:local('Arial Narrow'),local('Roboto Condensed'),local('Arial');size-adjust:88.04%;ascent-override:135.5%;descent-override:32.82%;line-gap-override:0%}
+@font-face{font-family:'Anton Fallback';src:local('Impact'),local('Roboto Condensed Bold'),local('Arial Narrow Bold');size-adjust:93.86%;ascent-override:125.32%;descent-override:35.06%;line-gap-override:0%}
 
 /* ============================ DESIGN TOKENS ============================ */
 :root{
@@ -12,8 +22,8 @@
   --white:#fff;--mist:#cfcfd4;--muted:#9a9aa3;
   --blue:#2da6e0;
   --radius:18px;--radius-sm:12px;--shadow:0 30px 60px -25px rgba(0,0,0,.8);--maxw:1180px;
-  --font-display:'Anton',Impact,sans-serif;--font-serif:'Oswald',Georgia,serif;--font-head:'Oswald',sans-serif;
-  --font-body:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --font-display:'Anton','Anton Fallback',Impact,sans-serif;--font-serif:'Oswald','Oswald Fallback',Georgia,serif;--font-head:'Oswald','Oswald Fallback',sans-serif;
+  --font-body:'Inter','Inter Fallback',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
