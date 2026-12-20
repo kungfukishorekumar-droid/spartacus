@@ -53,6 +53,21 @@
   if (/[?&]utm_source=claude-verify\b/i.test(qs)) return;
   if (navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|headless|litespeed|preview/i.test(navigator.userAgent || "")) return;
 
+  /* --- WarriorCRM visit counter -------------------------------------------
+     The CRM's own track.js has no bot / owner / test filter, so it is loaded
+     from here, after the checks above, instead of as a tag on each page.
+     warriorcrm.js on the page stays data-track="off" (lead backup only), so
+     each real visit reaches the CRM exactly once. Only the live domains are
+     counted; preview hosts (*.hostingersite.com) are not. ----------------- */
+  var host = location.hostname.replace(/^www\./, "");
+  if (host === MAIN_HOST || host === "blog." + MAIN_HOST) {
+    var crm = document.createElement("script");
+    crm.src = "https://crm.spartacusmartialarts.com/track.js";
+    crm.async = true;
+    crm.setAttribute("data-site", host);
+    document.head.appendChild(crm);
+  }
+
   /* --- small helpers ------------------------------------------------------ */
   function uuid() {
     if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
