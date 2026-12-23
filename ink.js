@@ -188,11 +188,24 @@
       }
       var rs = g.getClientRects(); if (!rs.length) return;
       var last = rs[rs.length - 1], hb = h.getBoundingClientRect(), ht = last.height * 0.34;
-      svg.style.left = (last.left - hb.left - 6) + "px";
+      // the phrase is an inline-block in page titles, so its box is as wide as
+      // its longest line: take the ends from the text of the last line itself
+      var rg = document.createRange(), L = Infinity, R = -Infinity, low = -Infinity; rg.selectNodeContents(g);
+      var tr = Array.prototype.filter.call(rg.getClientRects(), function (r) { return r.width > 1; });
+      tr.forEach(function (r) { low = Math.max(low, r.bottom); });
+      tr.forEach(function (r) { if (r.bottom > low - 6) { L = Math.min(L, r.left); R = Math.max(R, r.right); } });
+      if (R < L) { L = last.left; R = last.right; }
+      ht = Math.min(ht, parseFloat(getComputedStyle(g).fontSize) * 0.34);
+      svg.style.left = (L - hb.left - 6) + "px";
       svg.style.top = (last.bottom - hb.top - ht * 0.92) + "px";
-      svg.style.width = (last.width + 12) + "px";
+      svg.style.width = (R - L + 12) + "px";
       svg.style.height = ht + "px";
     });
+  }
+  function atRest(h, fn) {
+    var run = h.getAnimations ? h.getAnimations({ subtree: true }).filter(function (a) { return a.animationName === "hxRise" && a.playState !== "finished"; }) : [];
+    if (!run.length) return fn();
+    Promise.all(run.map(function (a) { return a.finished; })).then(fn, fn);
   }
   if (heads.length) {
     placeBrushes();
@@ -202,9 +215,10 @@
       var bio = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
           if (!en.isIntersecting) return;
-          placeBrushes();                                  // the heading may have reflowed since load
-          en.target.__brush.classList.add("drawn");
           bio.unobserve(en.target);
+          // measure once the lines have finished rising: mid-animation they sit
+          // a full line lower, which painted the stroke across the text below
+          atRest(en.target, function () { placeBrushes(); en.target.__brush.classList.add("drawn"); });
         });
       }, { threshold: 0.6 });
       heads.forEach(function (h) { bio.observe(h); });
