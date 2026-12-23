@@ -5,8 +5,8 @@
    without 3D the pages look exactly as they did.
    ============================================================ */
 #hall3d{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.1s ease}
-#hall3d.on{opacity:.7;visibility:visible!important}
-#hall3d.on.walk{opacity:.92}
+#hall3d.on{opacity:.82;visibility:visible!important}
+#hall3d.on.walk{opacity:1}
 body:has(#blogPost) #hall3d.on{opacity:.52}
 body:has(#blogPost) #hall3d.on.walk{opacity:.72}
 
@@ -16,7 +16,8 @@ body:has(#blogPost) #hall3d.on.walk{opacity:.72}
 /* text that stands directly in the hall carries its own shade */
 .hall-on main :is(h1,h2,h3,p,li,small,b,strong,figcaption,.hx-eyebrow,summary){text-shadow:0 0 3px rgba(6,5,6,.85),0 1px 14px rgba(6,5,6,.95)}
 .hall-on main :is(.gold-text,.gold-text *,.btn,.btn *,.hx-bignum *,.hx-ink *){text-shadow:none}
-.hall-on .ink{--mist:#d6d3cf;--steel:#b4b1b8}
+.hall-on .ink{--mist:#ebe8e4;--steel:#d0cdd3}
+.hall-on body:has(#blogListing){--mist:#e6e3df;--muted:#c9c6cc}
 
 /* phones: the coach's photo dissolves into the hall instead of ending on a black edge */
 @media (max-width:899px){
