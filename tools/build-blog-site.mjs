@@ -23,8 +23,8 @@ const MAIN = "https://spartacusmartialarts.com";
 const FILES = [
   "blog.html", "blog-post.html",
   "site-base.js", "app.js", "analytics.js", "track.js",
-  "blog-render.js", "blog.js", "blog-lead.js", "ux.js", "fx.js", "arena3d.js",
-  "styles.css", "blog.css", "ux.css", "fx.css", "arena3d.css",
+  "blog-render.js", "blog.js", "blog-lead.js", "ux.js", "fx.js", "arena3d.js", "hall3d.js",
+  "styles.css", "blog.css", "ux.css", "fx.css", "arena3d.css", "hall3d.css",
   "content.json", "llms.txt", "favicon.ico"
 ];
 const DIRS = ["data", "fonts", "assets", "images"];
@@ -115,7 +115,7 @@ for (const d of DIRS) {
    hash of its own bytes instead, so bumping is automatic and exact. */
 {
   const assets = ["styles.css","blog.css","ux.css","fx.css","app.js","blog-render.js","blog.js",
-                  "blog-lead.js","ux.js","fx.js","analytics.js","track.js","site-base.js","arena3d.css","arena3d.js"];
+                  "blog-lead.js","ux.js","fx.js","analytics.js","track.js","site-base.js","arena3d.css","arena3d.js","hall3d.css","hall3d.js"];
   const vers = {};
   for (const a of assets) {
     const f = path.join(OUT, a);

@@ -491,19 +491,19 @@ body:has(.hx-final-card) footer .foot-grid{margin-top:clamp(48px,7vw,80px)}
 #sp-cursor.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(233,196,90,.12);border-color:var(--gold-2)}
 #sp-cursor.off{opacity:0}
 
-/* ---- page transitions: an ink blade sweeps the new page in ----
-   Cross-document View Transitions (no JS). The old page is clipped away a
-   moment before the new one sweeps in, and the red gap between them is the
-   blade. Header and WhatsApp button keep their own names and stay put. */
+/* ---- page transitions: walk through into the next room ----
+   Cross-document View Transitions (no JS). The old page rushes past the
+   visitor while the new one arrives from further down the hall. Header and
+   WhatsApp button keep their own names and stay put. */
 @view-transition{navigation:auto}
 header#top{view-transition-name:site-header}
 .wa-float{view-transition-name:wa-float}
-::view-transition-image-pair(root){background:linear-gradient(100deg,#a30f1a,#e11d2a 55%,#f6d77a)}
+::view-transition-image-pair(root){background:#0a0a0b}
 ::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation-timing-function:cubic-bezier(.7,0,.2,1)}
 ::view-transition-old(root){animation:vtOldWipe .55s both}
 ::view-transition-new(root){animation:vtNewWipe .62s .1s both}
-@keyframes vtOldWipe{from{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}to{clip-path:polygon(0 0,0 0,-12% 100%,0 100%)}}
-@keyframes vtNewWipe{from{clip-path:polygon(112% 0,112% 0,100% 100%,100% 100%)}to{clip-path:polygon(-12% 0,100% 0,100% 100%,-24% 100%)}}
+@keyframes vtOldWipe{to{transform:scale(1.5);opacity:0}}
+@keyframes vtNewWipe{from{transform:scale(.8);opacity:0}}
 @media (prefers-reduced-motion:reduce){
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
   .drawer{transition:none}.drawer .drawer-nav a,.drawer-foot{transition:none}

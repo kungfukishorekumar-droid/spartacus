@@ -62,3 +62,16 @@ allowed, because its colour would claim a result that has not been stated.
 - Mobile Lighthouse stays at 90+ performance and 100 accessibility; CLS stays under 0.1.
 - WhatsApp buttons, trial form and page tracking work exactly as before.
 - No console errors, on desktop and phone sizes, on all five pages.
+
+## Part 2 — The Hall: the entire site as one 3D place
+
+Turn the page background into a real place: a night training hall. Scrolling walks the visitor down it, past
+red pillars, paper screens, swinging lanterns, spear racks, drums, bags, wooden dummies and banners, to a red sun
+behind the gate, which stands behind the final call to action. Same hall on every page and on the blog.
+
+- Text, links, forms, headings and schema stay ordinary HTML in front of the scene. No copy changes.
+- Bright while walking, dim when the visitor stops to read; dimmer still on articles.
+- Moving between pages feels like walking into the next room.
+- Own WebGL2 renderer (`hall3d.js`), starts after load, never blocks. Slow device: fewer pixels, then scroll-only motion.
+- No WebGL2, Save-Data, 2g, lost context or missing CSS: the plain dark background. Reduced motion: one still.
+- Banners carry a plain gold ring only: no invented emblems, lettering, medals or credentials.
