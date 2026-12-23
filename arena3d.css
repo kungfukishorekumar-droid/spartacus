@@ -31,6 +31,11 @@
 }
 .ink .ink-prog-art.is-drag::after{opacity:0}
 
+/* ---------- gallery tiles ---------- */
+.ink .ink-g-art[data-a3]{perspective:none}
+.ink .ink-g-art > .a3-cv{inset:2px 0 auto;height:calc(100% - 70px)}
+.ink .ink-g-art[data-a3] > span{position:relative;z-index:1;margin-top:auto}
+
 /* ---------- home hero: the straight sword ---------- */
 .a3-hero{position:absolute;z-index:1;pointer-events:none;left:50%;top:-2%;width:24%;height:59%}
 

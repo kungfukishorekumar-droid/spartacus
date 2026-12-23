@@ -459,3 +459,43 @@ figure.bimg-fig figcaption{color:var(--muted);font-size:.82rem;margin-top:8px;te
 .arch-group a{color:var(--mist);font-size:.88rem;text-decoration:none}
 .arch-group a:hover{color:var(--gold-2);text-decoration:underline}
 @media (max-width:620px){.arch-cols{columns:1;padding:4px 16px 18px}.blog-archive summary{padding:16px}}
+
+/* ============================================================
+   3D TRAINING GEAR (drawn by arena3d.js)
+   Sizes live here, not in the async arena3d.css, so the space is
+   reserved from the first paint and nothing shifts.
+   ============================================================ */
+.blog-hero{position:relative;overflow:hidden}
+.blog-hero > .blog-wrap{position:relative;z-index:1}
+.blog-hero-gear{display:none;position:absolute;top:30px;height:365px;width:clamp(150px,17vw,260px);pointer-events:none}
+.blog-hero-gear.is-l{left:max(0px,calc((100vw - 1420px) / 2))}
+.blog-hero-gear.is-r{right:max(0px,calc((100vw - 1420px) / 2))}
+@media (min-width:1100px){.blog-hero-gear{display:block}}
+
+.blog-topics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.blog-topic{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px 12px 18px;border-radius:var(--radius);border:1px solid var(--line);
+  background:radial-gradient(90% 62% at 50% 34%,rgba(225,29,42,.2),transparent 70%),linear-gradient(180deg,#15151a,#0c0c0f);transition:border-color .3s,transform .4s cubic-bezier(.22,1,.36,1)}
+.blog-topic:hover,.blog-topic:focus-visible{border-color:rgba(233,196,90,.5);transform:translateY(-4px)}
+.blog-topic-fig{position:relative;width:100%;height:clamp(130px,16vw,190px);display:grid;place-items:center;margin-bottom:10px}
+.blog-topic-fig svg{width:64px;height:64px}
+.blog-topic b{font-family:var(--font-display);font-weight:400;text-transform:uppercase;font-size:clamp(1.05rem,1.9vw,1.45rem);line-height:1.05;color:#fff}
+.blog-topic small{margin-top:6px;font-family:var(--font-head);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-2)}
+#allArticles{scroll-margin-top:70px}
+/* the drawn underline sits under the centred headline, not at the page edge */
+.blog-hero .page-title.in::after{margin-inline:auto}
+
+/* phones: a wide table scrolls inside its own box; without minmax(0,…) the
+   column grew to fit it and the whole article rendered 780px wide */
+.post-layout{grid-template-columns:minmax(0,1fr) 260px}
+@media (max-width:900px){.post-layout{grid-template-columns:minmax(0,1fr)}}
+.blog-wrap.blog-crumbs{padding-inline:clamp(18px,5vw,32px)}
+
+.post-head{position:relative}
+.post-gear{display:none;position:absolute;left:100%;top:-24px;bottom:-6px;width:min(296px,calc(100vw - 884px));pointer-events:none}
+.post-gear svg{width:84px;height:84px;margin:auto}
+@media (min-width:1080px){.post-gear{display:grid}}
+
+.cta-gear{position:relative;height:200px;margin:-8px 0 12px;display:grid;place-items:center;pointer-events:none}
+.cta-gear svg{width:92px;height:92px}
+@media (max-width:900px){.blog-topics{grid-template-columns:repeat(2,1fr);gap:12px}}
+@media (prefers-reduced-motion:reduce){.blog-topic{transition:none}.blog-topic:hover{transform:none}}

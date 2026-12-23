@@ -32,6 +32,11 @@
      action then runs as soon as it arrives. */
   function renderListing(root) {
     var pre = root.hasAttribute("data-prerendered");
+    // a 3D topic tile works the matching category chip, wherever the data stands
+    root.addEventListener("click", function (e) {
+      var tile = e.target.closest && e.target.closest("[data-topic]"); if (!tile) return;
+      root.querySelectorAll("#blogCats [data-cat]").forEach(function (c) { if (c.dataset.cat === tile.dataset.topic) c.click(); });
+    });
     if (pre && !window.BLOG_POSTS) return lazyListing(root);
     setupListing(root, pre);
   }
@@ -83,6 +88,7 @@
       var heroCount = root.querySelector("#blogHeroCount");
       if (heroCount) heroCount.textContent = POSTS.length;
       root.querySelector("#blogFeatured").innerHTML = R.featuredBlock(POSTS, FB);
+      root.querySelector("#blogTopics").innerHTML = R.topicTiles(POSTS);
       root.querySelector("#blogCats").innerHTML = R.catChips(CATS);
     }
     var catBar = root.querySelector("#blogCats");

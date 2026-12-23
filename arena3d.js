@@ -578,7 +578,7 @@
     st.on = false; st.live = false; st.hover = 0; st.hoverT = 0; st.drag = 0; st.dragV = 0; st.c = 0; st.jolt = 0; st.born = 0; st.seed = stages.length * 1.7;
     var cv = st.cv = document.createElement("canvas"); cv.className = "a3-cv"; cv.setAttribute("aria-hidden", "true");
     st.ctx = cv.getContext("2d"); host.appendChild(cv);
-    var card = host.closest(".hx-art,.ink-prog,.hx-final-card") || host;
+    var card = host.closest(".hx-art,.ink-prog,.hx-final-card,.blog-cta") || host;
     if (fine) {
       card.addEventListener("pointerenter", function () { st.hoverT = 1; st.jolt = 1; });
       card.addEventListener("pointerleave", function () { st.hoverT = 0; });

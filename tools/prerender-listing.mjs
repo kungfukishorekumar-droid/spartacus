@@ -33,6 +33,7 @@ export function prerenderListing({ root, out, posts, cats, mainSite }) {
 
   h = h.replace(/(<b id="blogHeroCount">)[^<]*(<\/b>)/, `$1${sorted.length}$2`);
   h = fill(h, "blogFeatured", R.featuredBlock(sorted, fb));
+  h = fill(h, "blogTopics", R.topicTiles(sorted));
   h = fill(h, "blogCats", R.catChips(cats));
   const first = sorted.slice(0, R.LISTING_PAGE);
   h = fill(h, "blogGrid", first.map(p => R.card(p, fb)).join(""));

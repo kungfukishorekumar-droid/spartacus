@@ -28,9 +28,10 @@
 <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/oswald.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="styles.css?v=1c08995045" />
-<link rel="stylesheet" href="blog.css?v=e10f716c74" />
+<link rel="stylesheet" href="blog.css?v=30153c3d82" />
 <link rel="preload" as="style" href="ux.css?v=6d6eccefc6" onload="this.onload=null;this.rel='stylesheet'" />
 <link rel="preload" as="style" href="fx.css?v=64e4077400" onload="this.onload=null;this.rel='stylesheet'" />
+<link rel="preload" as="style" href="arena3d.css?v=9f14197578" onload="this.onload=null;this.rel='stylesheet'" />
 <noscript><link rel="stylesheet" href="ux.css?v=6d6eccefc6" /><link rel="stylesheet" href="fx.css?v=64e4077400" /></noscript>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Blog","name":"Spartacus Martial Arts Blog","description":"Martial arts training, discipline, self-defense, fitness, and athlete mindset guidance from Coach Kishore Kumar.","url":"https://spartacusmartialarts.com/blog.html","author":{"@type":"Person","name":"Kishore Kumar","jobTitle":"National Wushu Medalist | Sports Psychologist | Martial Arts Coach"},"publisher":{"@type":"Organization","name":"Spartacus Martial Arts Academy","logo":{"@type":"ImageObject","url":"https://spartacusmartialarts.com/assets/logo.png"}}}
@@ -49,17 +50,20 @@
 <script src="data/blog100-part4.js" defer></script>
 <script src="data/blog100-part5.js" defer></script>
 <script src="data/blog-2026.js" defer></script>
-<script src="blog-render.js?v=28b2d27045" defer></script>
-<script src="blog.js?v=3cd7780bcd" defer></script>
+<script src="blog-render.js?v=c23b6ae754" defer></script>
+<script src="blog.js?v=6af89cea18" defer></script>
 <script src="blog-lead.js?v=86dd5f8c31" defer></script>
 <script src="ux.js?v=db34725392" defer></script>
 <script src="fx.js?v=b5af4a747b" defer></script>
+<script src="arena3d.js?v=7792b98f38" defer></script>
 <!-- WarriorCRM: visitor tracking + lead backup. See CRM repo CONNECT-WEBSITES.md -->
 <script src="https://crm.spartacusmartialarts.com/warriorcrm.js" data-site="blog.spartacusmartialarts.com" data-track="off" defer></script>
 </head>
 <body>
 <main id="blogListing">
   <section class="blog-hero">
+    <div class="blog-hero-gear is-l" data-a3="jian" aria-hidden="true"></div>
+    <div class="blog-hero-gear is-r" data-a3="bag" aria-hidden="true"></div>
     <div class="blog-wrap">
       <span class="eyebrow">From Coach Kishore Kumar</span>
       <h1 class="page-title">Spartacus Martial Arts <span class="gold-text">Blog</span></h1>
@@ -82,6 +86,13 @@
     <div class="blog-wrap">
       <div class="blog-section-head"><h2>Featured</h2></div>
       <div class="blog-featured" id="blogFeatured"></div>
+    </div>
+  </section>
+
+  <section class="blog-section">
+    <div class="blog-wrap">
+      <div class="blog-section-head"><h2>Pick your <span class="gold-text">path</span></h2></div>
+      <div class="blog-topics" id="blogTopics"></div>
     </div>
   </section>
 
@@ -116,6 +127,7 @@
   <section class="blog-section">
     <div class="blog-wrap">
       <div class="blog-cta">
+        <div class="cta-gear" data-a3="helmet" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M14 34c0-14 7-22 18-22s18 8 18 22v18l-12 6V40h-4v-8h12M50 34" fill="#e9c45a"/><path d="M14 34v18l12 6V40h4v-8H18" fill="#b6892b"/><path d="M12 22C14 8 24 3 34 3c10 0 17 6 19 14-6-5-12-7-20-7s-15 4-21 12z" fill="#e11d2a"/></svg></div>
         <h3>Join Spartacus Martial Arts Academy</h3>
         <p>Start martial arts training in Chennai — build discipline, confidence, fitness and self-defence under National Wushu Medalist Kishore Kumar.</p>
         <div class="hero-actions">
