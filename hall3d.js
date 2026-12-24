@@ -164,7 +164,7 @@
   }
 
   /* ---------- shaders ---------- */
-  var LIGHT = "1.25";   // lamp strength, the same on every page
+  var LIGHT = "1.6";   // how brightly the lamps light the room; the lanterns themselves stay put, text crosses them
   var VS = "#version 300 es\nlayout(location=0)in vec3 aP;layout(location=1)in vec3 aN;layout(location=2)in vec3 aC;layout(location=3)in float aM;" +
     "uniform mat4 uV;uniform float uZ,uF,uT,uW;out vec3 vP,vN,vC;out float vM;" +
     "void main(){vec3 p=aP;p.z+=uZ;if(aM>=5.){float w=aM-5.;p.z+=w*(sin(uT*1.3+aP.y*2.4+uZ)*.13+uW*.5);p.x+=w*sin(uT*.9+aP.y*1.7+uZ)*.05;}" +
@@ -178,7 +178,7 @@
     "float fl=.93+.07*sin(uT*5.+floor(vP.z/6.)*9.+float(k)*4.);float at=fl*3.4/(.5+r2);" +
     "s+=vec3(1.,.52,.22)*at*(max(dot(n,l)*.8+.2,0.)*vC+gl*vec3(1.,.8,.6)*pow(max(dot(n,normalize(l+v)),0.),mix(18.,60.,gl)));}return s;}" +
     "void main(){vec3 n=normalize(vN),v=normalize(uE-vP);if(dot(n,v)<0.)n=-n;float d=length(uE-vP);vec3 c;float al=1.;" +
-    "if(vM>.99&&vM<1.2){float f=.6+.4*abs(dot(n,v));float rib=.8+.2*sin(vP.y*70.);c=vec3(1.,.17,.035)*1.25*f*rib+vec3(1.,.42,.1)*.75*f*f*f;}" +
+    "if(vM>.99&&vM<1.2){float f=.6+.4*abs(dot(n,v));float rib=.8+.2*sin(vP.y*70.);c=vec3(1.,.17,.035)*1.25*f*rib+vec3(1.,.42,.1)*.75*f*f*f;c*=.95/" + LIGHT + ";}" +
     "else if(vM>1.2&&vM<1.9){float r=length(vP.xy-vec2(0.,4.3))/4.2;vec3 sky=vec3(.30,.022,.016)*exp(-max(r-1.,0.)*1.1)+vec3(.012,.005,.008);sky*=.75+.5*ns(vec2(vP.x*.16,vP.y*.9));float e=fwidth(r)+.004;c=mix(mix(vec3(.95,.13,.05),vec3(.70,.02,.018),r*r),sky,smoothstep(1.-e,1.+e,r))*uX;o=vec4(pow(c/(1.+c*.12),vec3(.4545)),1.);if(uF<0.)o.rgb*=.4;return;}" +
     "else if(vM>1.9&&vM<2.1){vec2 q=vec2(vP.z,vP.y-.5);vec2 g=abs(fract(q/vec2(.5,.475))-.5);float w=max(fwidth(q.x)*2.,.03);float bar=max(smoothstep(.46-w,.46,g.x),smoothstep(.46-w,.46,g.y));" +
     "float big=step(.485,abs(fract(vP.z/2.)-.5));vec3 pap=vec3(1.,.55,.26)*(.045+.085*exp(-pow((vP.y-2.6)*.6,2.)))*(.8+.35*ns(q*1.3));c=mix(pap,vec3(.012,.006,.004),max(bar,big))+lamp(n,v,0.)*.05;}" +
