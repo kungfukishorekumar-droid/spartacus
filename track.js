@@ -59,12 +59,12 @@
      warriorcrm.js on the page stays data-track="off" (lead backup only), so
      each real visit reaches the CRM exactly once. Only the live domains are
      counted; preview hosts (*.hostingersite.com) are not. ----------------- */
-  var host = location.hostname.replace(/^www\./, "");
-  if (host === MAIN_HOST || host === "blog." + MAIN_HOST) {
+  var here = location.hostname.replace(/^www\./, "");          // not "host": that is the helper below, and a value here would replace it
+  if (here === MAIN_HOST || here === "blog." + MAIN_HOST) {
     var crm = document.createElement("script");
     crm.src = "https://crm.spartacusmartialarts.com/track.js";
     crm.async = true;
-    crm.setAttribute("data-site", host);
+    crm.setAttribute("data-site", here);
     document.head.appendChild(crm);
   }
 
