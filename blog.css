@@ -499,3 +499,7 @@ figure.bimg-fig figcaption{color:var(--muted);font-size:.82rem;margin-top:8px;te
 .cta-gear svg{width:92px;height:92px}
 @media (max-width:900px){.blog-topics{grid-template-columns:repeat(2,1fr);gap:12px}}
 @media (prefers-reduced-motion:reduce){.blog-topic{transition:none}.blog-topic:hover{transform:none}}
+
+/* a soft dark panel between the article text and the hall; drawn outside the flow, so nothing moves */
+.post-body{position:relative;isolation:isolate}
+.post-body::before{content:"";position:absolute;inset:-18px clamp(-28px,-2.4vw,-12px) -4px;z-index:-1;border-radius:22px;border:1px solid rgba(233,196,90,.16);background:linear-gradient(180deg,rgba(14,11,13,.74),rgba(9,8,10,.82));box-shadow:0 18px 60px rgba(6,5,6,.45);pointer-events:none}
