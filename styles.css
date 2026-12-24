@@ -27,7 +27,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--font-body);background:#2a0509;color:var(--white);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-top:74px}
+body{position:relative;font-family:var(--font-body);background:#2a0509;color:var(--white);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-top:74px}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:0}
@@ -81,7 +81,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:400;letter-spacing:.01em;li
 /* Scoped to the site nav (#top) on purpose. Blog article pages contain a
    second <header class="post-head"> for the article title — a bare "header"
    selector here pins that to the viewport and buries the nav underneath it. */
-header#top{position:fixed;top:0;left:0;right:0;z-index:60;backdrop-filter:blur(14px);background:rgba(10,10,11,.72);border-bottom:1px solid var(--line);transition:background .3s}
+header#top{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(12,9,11,.9);border-bottom:1px solid var(--line);transition:background .3s}
 section[id],[id]{scroll-margin-top:84px}
 .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
 .brand{display:flex;align-items:center;gap:12px}
@@ -116,7 +116,7 @@ section[id],[id]{scroll-margin-top:84px}
 .hero-tanglish{margin-bottom:22px;font-size:1.05rem}
 .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:24px}
 .hero-trust{display:flex;flex-wrap:wrap;gap:10px;max-width:560px}
-.hero-trust span{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-head);font-size:.74rem;letter-spacing:.04em;color:var(--mist);text-transform:uppercase;background:rgba(255,255,255,.05);border:1px solid var(--line);padding:7px 12px;border-radius:50px;backdrop-filter:blur(4px)}
+.hero-trust span{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-head);font-size:.74rem;letter-spacing:.04em;color:var(--mist);text-transform:uppercase;background:rgba(22,9,12,.62);border:1px solid var(--line);padding:7px 12px;border-radius:50px}
 .hero-trust .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
 .hero-mini{margin:-4px 0 22px;font-family:var(--font-head);letter-spacing:.04em;font-size:.92rem;color:var(--muted)}
 .hero-mini a{color:var(--gold-2);border-bottom:1px solid rgba(233,196,90,.35);padding-bottom:1px;transition:color .2s}
@@ -292,7 +292,7 @@ footer{border-top:1px solid var(--line);background:rgba(0,0,0,.5);padding:clamp(
 .wa-float svg{width:32px;height:32px}.wa-float:hover{transform:scale(1.08)}
 .wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(37,211,102,.5);animation:pulse 2s ease-out infinite}
 @keyframes pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.6);opacity:0}}
-.mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:65;display:none;grid-template-columns:1.15fr 1.15fr .8fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(10,10,11,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:65;display:none;grid-template-columns:1.15fr 1.15fr .8fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(10,10,11,.95);border-top:1px solid var(--line)}
 .mobile-bar .btn{width:100%;padding:13px 6px;font-size:.8rem}
 
 /* Reveal */
@@ -336,7 +336,7 @@ footer{border-top:1px solid var(--line);background:rgba(0,0,0,.5);padding:clamp(
   body{padding-bottom:74px}
   .foot-grid{grid-template-columns:1fr}
 }
-.drawer{position:fixed;inset:0;z-index:80;background:rgba(10,10,11,.97);backdrop-filter:blur(10px);transform:translateY(-100%);transition:transform .4s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;padding:80px 28px 28px;overflow-y:auto}
+.drawer{position:fixed;inset:0;z-index:80;background:rgba(10,10,11,.97);transform:translateY(-100%);transition:transform .4s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;padding:80px 28px 28px;overflow-y:auto}
 .drawer.open{transform:none}
 .drawer a{font-family:var(--font-display);font-size:1.6rem;padding:13px 0;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.02em}
 .drawer .close{position:absolute;top:22px;right:22px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:none;color:#fff;font-size:1.6rem;display:flex;align-items:center;justify-content:center}
@@ -384,8 +384,7 @@ p,.section-sub,.page-sub,.post-excerpt{text-wrap:pretty}
 .blog-chip,.blog-subchip{min-height:38px}
 @media (max-width:640px){.btn{min-height:46px}}
 /* elements the scripts inject: out of the flow before their styles land */
-#fx-dust,#sp-progress,#sp-top{position:fixed}
-#fx-dust{inset:0;z-index:-1;pointer-events:none}
+#sp-progress,#sp-top{position:fixed}
 .fx-arena,.fx-badges{position:absolute;pointer-events:none}
 .fx-badges{inset:0}
 .fx-words .w{display:inline-block;overflow:hidden;vertical-align:top}
@@ -452,7 +451,7 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 
 /* ---- phones: one conversion bar, nothing floating over the content ---- */
 @media (max-width:620px){
-  .mobile-bar{background:rgba(10,10,11,.74);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-top:1px solid rgba(233,196,90,.18)}
+  .mobile-bar{background:rgba(12,9,11,.93);border-top:1px solid rgba(233,196,90,.18)}
   .wa-float{display:none}                       /* the bar already has WhatsApp */
 }
 #sp-top{width:42px;height:42px}
@@ -481,16 +480,6 @@ body:has(.hx-final-card) footer .foot-grid{margin-top:clamp(48px,7vw,80px)}
 .ft-word.in{background-size:100% 100%}
 @media (max-width:620px){.ft-cta-actions .btn{flex:1 1 100%}}
 
-/* ---- cursor ring (fx.js; fine pointers only, never with reduced motion) ---- */
-#sp-cursor{
-  position:fixed;left:0;top:0;z-index:9997;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;pointer-events:none;
-  border:1.5px solid rgba(233,196,90,.7);mix-blend-mode:screen;opacity:0;
-  transition:width .35s cubic-bezier(.22,1,.36,1),height .35s cubic-bezier(.22,1,.36,1),margin .35s cubic-bezier(.22,1,.36,1),opacity .25s,background .3s,border-color .3s;
-}
-#sp-cursor.on{opacity:1}
-#sp-cursor.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(233,196,90,.12);border-color:var(--gold-2)}
-#sp-cursor.off{opacity:0}
-
 /* ---- page transitions: one cut of the sword ----
    Cross-document View Transitions (no JS). A diagonal edge crosses the
    screen; the old page falls away on one side, the new one stands on the
@@ -500,12 +489,11 @@ body:has(.hx-final-card) footer .foot-grid{margin-top:clamp(48px,7vw,80px)}
 header#top{view-transition-name:site-header}
 .wa-float{view-transition-name:wa-float}
 ::view-transition-image-pair(root){background:linear-gradient(180deg,#fff3cf,var(--gold,#e9c45a) 45%,#b6892b)}
-::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation:vtOld .62s cubic-bezier(.76,0,.2,1) both}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation:vtOld .42s cubic-bezier(.76,0,.2,1) both}
 ::view-transition-new(root){animation-name:vtNew}
 @keyframes vtOld{from{clip-path:polygon(-40% 0,136% 0,104% 100%,-40% 100%)}to{clip-path:polygon(-40% 0,-6% 0,-38% 100%,-40% 100%);transform:translate3d(-5%,0,0)}}
 @keyframes vtNew{from{clip-path:polygon(calc(136% + 9px) 0,140% 0,140% 100%,calc(104% + 9px) 100%)}to{clip-path:polygon(calc(-6% + 9px) 0,140% 0,140% 100%,calc(-38% + 9px) 100%)}}
 @media (prefers-reduced-motion:reduce){
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
   .drawer{transition:none}.drawer .drawer-nav a,.drawer-foot{transition:none}
-  #sp-cursor{display:none}
 }

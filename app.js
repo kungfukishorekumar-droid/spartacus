@@ -305,15 +305,7 @@ function boot(){
     });
   }
 
-  /* reveal on scroll */
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
-  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-  $$(".reveal").forEach(el => io.observe(el));
-
-  /* header shadow */
-  const hdr = $("header");
-  addEventListener("scroll", () => { hdr.style.background = scrollY > 20 ? "rgba(10,10,11,.92)" : "rgba(10,10,11,.72)"; }, { passive:true });
+  /* reveal on scroll and the header's scrolled state live in ux.js */
 
   /* ---- editable content engine ---- */
   bootContent();

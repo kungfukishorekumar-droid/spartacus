@@ -53,7 +53,7 @@
   font-family:"Hiragino Mincho ProN","Songti SC","Noto Serif CJK SC","Noto Serif SC",serif;font-weight:700;
   font-size:clamp(240px,40vw,600px);line-height:1;
   color:rgba(20,2,5,.20);-webkit-text-stroke:1px rgba(246,215,122,.22);
-  transform:translate3d(0,calc(-50% + var(--gy,0px)),0);
+  transform:translate3d(0,-50%,0);
 }
 .ink .hx-coach-grid{position:relative;z-index:1;display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(40px,6vw,96px);align-items:start}
 .ink .hx-coach-lede{position:sticky;top:calc(var(--hdr) + 40px)}
@@ -95,14 +95,30 @@
   position:absolute;left:50%;bottom:-.2em;z-index:-1;white-space:nowrap;pointer-events:none;
   font-family:var(--font-display);text-transform:uppercase;font-size:clamp(4.5rem,15vw,13rem);line-height:1;
   color:transparent;-webkit-text-stroke:1px rgba(233,196,90,.14);
-  transform:translate3d(calc(-50% + var(--fx,0px)),0,0);
+  transform:translate3d(-50%,0,0);
+}
+
+/* The big outline type and the 武 glyph drift against the scroll. The browser
+   runs it from the scroll position by itself, off the page's own thread, so it
+   can never hold the page up; where that is not supported they stand still. */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .ink .hx-coach{view-timeline:--coach block}
+    .ink .hx-glyph{animation:glyphDrift linear both;animation-timeline:--coach}
+    .ink .hx-final-card{view-timeline:--final block}
+    .ink .hx-final-bg{animation:finalDrift linear both;animation-timeline:--final}
+    .ink .ink-hero-word{animation:wordDrift linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+    @keyframes glyphDrift{from{translate:0 -15vh}to{translate:0 15vh}}
+    @keyframes finalDrift{from{translate:24vh 0}to{translate:-24vh 0}}
+    @keyframes wordDrift{to{translate:-25vh 0}}
+  }
 }
 
 /* ---------- 04a · INK BRUSH STROKES (ink.js places + triggers) ---------- */
 .ink .has-brush{position:relative;isolation:isolate}
 .ink .ink-brush{
   position:absolute;z-index:-1;pointer-events:none;overflow:visible;fill:#17040a;opacity:.86;
-  clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.65,0,.35,1) .3s;
+  clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.65,0,.35,1) .15s;
 }
 .ink .ink-brush .b2{fill:#17040a;opacity:.55}
 /* black ink on the cape; on a black card the same stroke is red */
@@ -110,8 +126,8 @@
 .ink .ink-brush.drawn{clip-path:inset(0 -2% 0 0)}
 
 /* ---------- 04 · STAGGERED REVEALS (ink.js adds .in) ---------- */
-:where(html.js) .ink [data-stagger] > *{opacity:0;translate:0 18px;transition:opacity .7s var(--ease),translate .8s var(--ease),color .3s}
-:where(html.js) .ink [data-stagger] > *{transition-delay:calc(var(--i,0) * 70ms)}
+:where(html.js) .ink [data-stagger] > *{opacity:0;translate:0 18px;transition:opacity .4s var(--ease),translate .5s var(--ease),color .3s}
+:where(html.js) .ink [data-stagger] > *{transition-delay:calc(var(--i,0) * 40ms)}
 :where(html.js) .ink [data-stagger].in > *{opacity:1;translate:0 0}
 @keyframes hxRise{from{transform:translateY(108%) skewY(4deg)}}
 @keyframes hxFade{from{opacity:0;transform:translateY(14px)}}
@@ -121,7 +137,7 @@
 .ink .ink-hero-word{
   position:absolute;left:0;bottom:-.16em;z-index:-1;white-space:nowrap;pointer-events:none;
   font-family:var(--font-display);text-transform:uppercase;font-size:clamp(6rem,21vw,19rem);line-height:1;
-  color:transparent;-webkit-text-stroke:1px rgba(246,215,122,.2);transform:translate3d(var(--wx,0px),0,0);
+  color:transparent;-webkit-text-stroke:1px rgba(246,215,122,.2);
 }
 .ink .ink-hero-in{position:relative;max-width:980px}
 .ink .ink-h1{

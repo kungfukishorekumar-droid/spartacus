@@ -4,7 +4,7 @@
    so arriving late can never move the page. Until a stage has drawn its
    first frame (.a3-live) the original flat icon is what the visitor sees.
    ============================================================ */
-.a3-cv{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .7s cubic-bezier(.22,1,.36,1)}
+.a3-cv{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .4s cubic-bezier(.22,1,.36,1)}
 .a3-live > .a3-cv{opacity:1}
 [data-a3] > svg{transition:opacity .35s,transform .7s}
 .a3-live[data-a3] > svg{opacity:0}
@@ -16,7 +16,7 @@
 .page-home .hx-art-fig > .a3-cv{inset:-34px -22px -8px;width:calc(100% + 44px);height:calc(100% + 42px)}
 /* the pool of light each object stands in */
 .page-home .hx-art-fig[data-a3]::before,.ink .ink-prog-art[data-a3]::before{
-  content:"";position:absolute;left:18%;right:18%;bottom:4%;height:16%;border-radius:50%;opacity:0;transition:opacity .9s;
+  content:"";position:absolute;left:18%;right:18%;bottom:4%;height:16%;border-radius:50%;opacity:0;transition:opacity .4s;
   background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);filter:blur(6px);
 }
 .a3-live[data-a3]::before{opacity:1!important}

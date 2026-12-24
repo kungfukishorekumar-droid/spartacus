@@ -20,7 +20,7 @@
 /* ---------- 01 · MOTION TOKENS ---------- */
 :root{
   /* durations — micro 150-300ms, fluid 400-600ms (never >600ms) */
-  --t-fast:.18s; --t-mid:.28s; --t-slow:.45s; --t-fluid:.6s;
+  --t-fast:.18s; --t-mid:.28s; --t-slow:.38s; --t-fluid:.5s;
   /* easings — ease-out entering, ease-in exiting, spring for play */
   --e-out:cubic-bezier(.22,1,.36,1);
   --e-in:cubic-bezier(.55,0,1,.45);
@@ -42,20 +42,19 @@ body{
 /* gold gradient accent text */
 .gold-text{
   background:linear-gradient(100deg,var(--gold-2) 0%,#fff3cf 42%,var(--gold) 62%,var(--gold-deep) 100%);
-  background-size:220% 100%;
   -webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;color:transparent;
-  animation:goldFlow 7s var(--e-smooth) infinite;
 }
-@keyframes goldFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-/* eyebrow gets a slow shimmer sweep */
+/* one gleam crosses the eyebrow as its section arrives (fx.js adds .in). Nothing
+   on the page repaints for ever: a loop that never ends is work on every frame. */
 .eyebrow{position:relative;overflow:hidden;isolation:isolate}
 .eyebrow::after{
   content:"";position:absolute;inset:0;z-index:-1;
   background:linear-gradient(105deg,transparent 30%,rgba(233,196,90,.28) 50%,transparent 70%);
-  transform:translateX(-120%);animation:sweep 5.5s var(--e-smooth) infinite;
+  transform:translateX(-120%);
 }
-@keyframes sweep{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
+.fx-sec.in .eyebrow::after{animation:sweep 1.6s var(--e-smooth) .2s both}
+@keyframes sweep{to{transform:translateX(120%)}}
 
 /* NOTE: sizes, line-heights and text wrapping live in styles.css (render-blocking).
    This file loads async; anything here that changes layout makes the page jump
@@ -82,11 +81,11 @@ body::after{
 }
 /* light sweep across the face on hover */
 .btn::before{
-  content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;z-index:1;
+  content:"";position:absolute;top:0;left:0;width:55%;height:100%;z-index:1;
   background:linear-gradient(100deg,transparent,rgba(255,255,255,.42),transparent);
-  transform:skewX(-22deg);transition:left var(--t-slow) var(--e-out);pointer-events:none;
+  transform:translateX(-145%) skewX(-22deg);transition:transform var(--t-slow) var(--e-out);pointer-events:none;
 }
-.btn:hover::before,.btn:focus-visible::before{left:135%}
+.btn:hover::before,.btn:focus-visible::before{transform:translateX(245%) skewX(-22deg)}
 .btn:hover{filter:saturate(1.08) brightness(1.04)}
 .btn:active{transform:translateY(1px) scale(.965);transition-duration:.09s}
 .btn-primary:hover{transform:translateY(-3px) scale(1.022);box-shadow:0 24px 48px -12px rgba(20,0,4,.75),0 0 0 1px rgba(255,255,255,.2) inset}
@@ -103,18 +102,12 @@ body::after{
   animation:rippl .62s var(--e-out) forwards;
 }
 @keyframes rippl{to{transform:scale(2.6);opacity:0}}
-/* breathing pulse on the single most important CTA */
-.btn-primary.btn-pulse{animation:pulseGlow 2.8s var(--e-smooth) infinite}
-@keyframes pulseGlow{
-  0%,100%{box-shadow:0 14px 30px -10px rgba(20,0,4,.7),0 0 0 0 rgba(246,215,122,.55)}
-  50%    {box-shadow:0 18px 38px -10px rgba(20,0,4,.7),0 0 0 14px rgba(246,215,122,0)}
-}
 /* mobile sticky bar buttons */
 .mobile-bar .btn:active{transform:scale(.955)}
 
 /* ---------- 05 · HEADER / NAV / DRAWER ---------- */
-header#top{transition:background var(--t-slow) var(--e-out),backdrop-filter var(--t-slow) var(--e-out),box-shadow var(--t-slow) var(--e-out),transform var(--t-slow) var(--e-out)}
-header#top.sp-scrolled{backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 12px 34px -20px rgba(0,0,0,.95),0 1px 0 0 rgba(233,196,90,.14)}
+header#top{transition:background var(--t-slow) var(--e-out),box-shadow var(--t-slow) var(--e-out),transform var(--t-slow) var(--e-out)}
+header#top.sp-scrolled{background:rgba(10,8,10,.96);box-shadow:0 12px 34px -20px rgba(0,0,0,.95),0 1px 0 0 rgba(233,196,90,.14)}
 header#top.sp-hide{transform:translateY(-102%)}          /* hides scrolling down, returns scrolling up */
 .brand .logo-img{transition:transform var(--t-slow) var(--e-spring),filter var(--t-slow) var(--e-out)}
 .brand:hover .logo-img{transform:scale(1.07) rotate(-3deg);filter:drop-shadow(0 0 12px rgba(233,196,90,.5))}
@@ -129,7 +122,6 @@ header#top.sp-hide{transform:translateY(-102%)}          /* hides scrolling down
              border-color var(--t-slow) var(--e-out),
              box-shadow var(--t-slow) var(--e-out),
              background var(--t-slow) var(--e-out);
-  will-change:transform;
 }
 .card:hover,.prog-card:hover,.auth-card:hover,.join-card:hover,.step:hover,.review:hover,.fees-card:hover{
   transform:translateY(-7px);
@@ -148,10 +140,10 @@ header#top.sp-hide{transform:translateY(-102%)}          /* hides scrolling down
 @keyframes sheen{to{transform:translateX(100%)}}
 /* image zoom inside any card */
 .prog-card img,.blog-card .bimg img,.feat-mini .bimg img,.card img,.g-item img{
-  transition:transform var(--t-fluid) var(--e-out),filter var(--t-fluid) var(--e-out);
+  transition:transform var(--t-fluid) var(--e-out);
 }
 .prog-card:hover img,.blog-card:hover .bimg img,.feat-mini:hover .bimg img,.g-item:hover img{
-  transform:scale(1.07);filter:saturate(1.12) contrast(1.04);
+  transform:scale(1.07);
 }
 /* read-more arrow slides */
 .blog-readmore{transition:gap var(--t-mid) var(--e-spring),color var(--t-fast)}
@@ -181,8 +173,8 @@ header#top.sp-hide{transform:translateY(-102%)}          /* hides scrolling down
 .reveal{transition:opacity var(--t-fluid) var(--e-out),transform var(--t-fluid) var(--e-out)}
 :where(html.js) .reveal{opacity:0;transform:translateY(26px)}
 .reveal.in{opacity:1;transform:none}
-.reveal.d0{transition-delay:0s}.reveal.d1{transition-delay:.07s}
-.reveal.d2{transition-delay:.14s}.reveal.d3{transition-delay:.21s}
+.reveal.d0{transition-delay:0s}.reveal.d1{transition-delay:.04s}
+.reveal.d2{transition-delay:.08s}.reveal.d3{transition-delay:.12s}
 /* directional variants — add data-anim to any element */
 :where(html.js) [data-anim="left"]  {opacity:0;transform:translateX(-34px)}
 :where(html.js) [data-anim="right"] {opacity:0;transform:translateX(34px)}
@@ -237,9 +229,14 @@ input:hover:not(:focus),select:hover:not(:focus),textarea:hover:not(:focus){bord
 /* ---------- 09 · UTILITY UI ---------- */
 /* reading / scroll progress bar */
 #sp-progress{
-  position:fixed;top:0;left:0;height:3px;width:0;z-index:9999;pointer-events:none;
+  position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;z-index:9999;pointer-events:none;
   background:linear-gradient(90deg,var(--red),var(--gold-2),var(--gold));
-  box-shadow:0 0 12px rgba(233,196,90,.6);transition:width .1s linear;
+  box-shadow:0 0 12px rgba(233,196,90,.6);
+}
+/* the browser itself moves it with the scroll; ux.js does it where that is not supported */
+@supports (animation-timeline:scroll()){
+  #sp-progress{animation:spFill linear both;animation-timeline:scroll(root)}
+  @keyframes spFill{to{transform:scaleX(1)}}
 }
 /* back to top (position + size for phones: styles.css chrome v2) */
 #sp-top{
@@ -285,7 +282,7 @@ textarea:focus-visible,[tabindex]:focus-visible{
   }
   html{scroll-behavior:auto}
   .reveal,[data-anim],.blog-grid > *,.g-grid > *,.hero-copy > *{opacity:1!important;transform:none!important}
-  .eyebrow::after,.gold-text{animation:none}
+  .eyebrow::after{animation:none!important}
   .gold-text{-webkit-text-fill-color:var(--gold-2);color:var(--gold-2)}
 }
 
@@ -310,3 +307,7 @@ textarea:focus-visible,[tabindex]:focus-visible{
              background var(--t-slow) var(--e-out),
              opacity var(--t-fluid) var(--e-out);
 }
+/* a card under the pointer answers at once (ux.js), it does not trail behind it */
+.is-tilting{transition:transform .09s linear,border-color var(--t-mid) var(--e-out),box-shadow var(--t-mid) var(--e-out)}
+/* passed at speed: things are simply there (SPScroll.reveal in ux.js) */
+.sp-now,.sp-now::before,.sp-now > *,.sp-now .w > i{transition-duration:.01s!important;transition-delay:0s!important}

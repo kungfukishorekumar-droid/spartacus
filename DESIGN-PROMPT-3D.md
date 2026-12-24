@@ -89,3 +89,11 @@ white belt to the black belt.
 
 Per page, on `<body>`: `data-belt` (first seven positions of the belt, left −1 … right 1, a row every 0.4 screens),
 `data-belt-m` (the same for phones) and `data-belt-words` (other lettering). All are optional.
+
+## Part 3 — Smooth on an ordinary phone (25 December 2026)
+The first belt version lagged. It was tested only on a very fast computer. Rules since then:
+- The belt's canvas hangs in the page and scrolls with it. Nothing that must stay in step with the text is moved by a script.
+- One shared clock for the scroll (`SPScroll` in `ux.js`). Scripts do not listen to `scroll` by themselves and do not measure the page while it scrolls.
+- 30 pictures a second for cloth and objects are enough. Nobody there for 45 seconds: nothing runs.
+- Text drifts, progress bar and the discipline rail run as browser scroll animations, not as script. No `backdrop-filter`, no endless `box-shadow` or `background-position` animations.
+- Before a release: compare old and new at a sixth of this computer's speed. Aim: scripts under 4 ms per frame, no forced layouts.

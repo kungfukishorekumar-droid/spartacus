@@ -184,10 +184,9 @@ figure.bimg-fig figcaption{color:var(--muted);font-size:.82rem;margin-top:8px;te
 .feat-mini,
 .blog-featured .feat-main {
   transform-origin: 50% 90%;
-  transition: transform .5s cubic-bezier(.2,.7,.3,1),
-              box-shadow .5s cubic-bezier(.2,.7,.3,1),
+  transition: transform .34s cubic-bezier(.2,.7,.3,1),
+              box-shadow .34s cubic-bezier(.2,.7,.3,1),
               border-color .35s ease;
-  will-change: transform;
 }
 
 /* A soft light sheen that sweeps across on hover — sells the 3D tilt. */
@@ -263,7 +262,7 @@ figure.bimg-fig figcaption{color:var(--muted);font-size:.82rem;margin-top:8px;te
   box-shadow: 0 22px 44px -24px rgba(233,196,90,.5);
 }
 .blog-more button:active { transform: scale(.97) }
-.blog-more .more-left { display:block; font-size:.7rem; letter-spacing:.14em; color:var(--muted); margin-top:8px; text-align:center }
+.blog-more .more-left { display:block; font-size:.7rem; letter-spacing:.14em; color:#fdf1ec; margin-top:8px; text-align:center }
 
 /* ---- Respect reduced motion: depth stays, movement goes ---- */
 @media (prefers-reduced-motion: reduce) {

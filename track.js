@@ -228,10 +228,11 @@
     if (scrollable <= 0) return 100;
     return Math.max(0, Math.min(100, Math.round((window.scrollY / scrollable) * 100)));
   }
-  addEventListener("scroll", function () {
-    var p = scrollPct();
-    if (p > maxScroll) maxScroll = p;
-  }, { passive: true });
+  /* measuring the page on every scroll event made the browser lay it out again
+     each time; a look twice a second is plenty, and finish() takes a last one */
+  var lookT = 0;
+  function look() { lookT = 0; var p = scrollPct(); if (p > maxScroll) maxScroll = p; }
+  addEventListener("scroll", function () { if (!lookT) lookT = setTimeout(look, 500); }, { passive: true });
 
   addEventListener("click", function (e) {
     if (e.target.closest('a, button, [data-track]')) clicks++;
@@ -255,7 +256,7 @@
     send("page_engagement", {
       view_id: viewId,
       duration_ms: Math.min(Date.now() - started, 1000 * 60 * 60),   // cap at 1h (idle tabs)
-      max_scroll: maxScroll || scrollPct(),
+      max_scroll: Math.max(maxScroll, scrollPct()),
       clicks: clicks,
       reached_cta: reachedCta
     }, true);

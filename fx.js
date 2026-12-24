@@ -3,23 +3,22 @@
    Loads after ux.js. Powers fx.css.
 
      A  Guards + shared helpers
-     B  Gold dust canvas field
      C  Sparkle burst on click
      D  Auto-tagging (no HTML edits needed)
      E  Heading animation (word reveal)
      F  Cursor spotlight on cards
-     G  Scroll parallax
      H  Reveal observer for fx elements
      I  3D photo stage (lean, floating badges, arena ring) — home + about
      I2 Page-header depth planes + arena ring (opt-in: data-fx="stage")
      J  Kinetic marquee (answers scroll speed + direction)
      K  3D buttons (tilt toward pointer, moving highlight)
      L  Belt-rank scroll progress
-     M  Nav magic line · N  Cursor ring · O  Footer wordmark ink fill
+     M  Nav magic line · O  Footer wordmark ink fill
 
    Design notes:
    - Everything is transform/opacity only, so it stays on the GPU.
-   - The canvas pauses completely when the tab is hidden (battery).
+   - Scroll-linked work hangs on the one clock in ux.js (SPScroll) and never
+     measures the page. The gold dust is drawn by belt3d.js with the belt.
    - Word-splitting is skipped on headings containing markup (e.g.
      .gold-text) so the gradient-clipped text is never broken.
    ============================================================ */
@@ -38,104 +37,10 @@
   /* ---------- A · GUARDS + HELPERS ---------- */
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  var small = window.matchMedia("(max-width: 640px)").matches;
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
-  function onFrame(fn) {              // rAF throttle that can't latch (see ux.js)
-    var ticking = false;
-    return function () {
-      if (ticking) return;
-      ticking = true;
-      var done = false;
-      var run = function () { if (done) return; done = true; ticking = false; fn(); };
-      requestAnimationFrame(run);
-      setTimeout(run, 120);
-    };
-  }
-
-  /* ---------- B · GOLD DUST CANVAS (3D depth field) ---------- */
-  /* Each mote has a depth z (0.25 far … 1 near). Near motes are bigger,
-     brighter, drift faster and shift more with the pointer and the scroll —
-     that parallax is what makes a flat canvas read as a volume of air.
-     The glow is painted ONCE into two sprite canvases and stamped with
-     drawImage; building a radial gradient per mote per frame (the old way)
-     was the single most expensive thing on the page. */
-  function sprite(rgb) {
-    var s = document.createElement("canvas"), n = 64, c = s.getContext("2d");
-    s.width = s.height = n;
-    var g = c.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
-    g.addColorStop(0, "rgba(255,246,216,1)");
-    g.addColorStop(0.3, "rgba(" + rgb + ",.75)");
-    g.addColorStop(1, "rgba(" + rgb + ",0)");
-    c.fillStyle = g; c.fillRect(0, 0, n, n);
-    return s;
-  }
-  function dustField() {
-    if (reduced) return;
-    var cv = document.createElement("canvas");
-    cv.id = "fx-dust";
-    document.body.appendChild(cv);
-    var ctx = cv.getContext("2d");
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var W = 0, H = 0, parts = [], raf = null;
-    var COUNT = small ? 30 : 64;      // deliberately low — this runs every frame
-    var GOLD = sprite("233,196,90"), RED = sprite("225,29,42");
-    var px = 0, py = 0, tx = 0, ty = 0;   // eased pointer offset, -0.5…0.5
-
-    function size() {
-      W = cv.width = Math.floor(innerWidth * dpr);
-      H = cv.height = Math.floor(innerHeight * dpr);
-      cv.style.width = innerWidth + "px";
-      cv.style.height = innerHeight + "px";
-    }
-    function seed() {
-      parts = [];
-      for (var i = 0; i < COUNT; i++) {
-        var z = 0.25 + Math.pow(Math.random(), 1.6) * 0.75;   // most motes far away
-        parts.push({
-          x: Math.random() * W,
-          y: Math.random() * H,
-          z: z,
-          s: (3 + z * 9) * dpr,                        // sprite size
-          vy: -(0.05 + z * 0.3) * dpr,                 // near motes rise faster
-          vx: (Math.random() - 0.5) * 0.16 * dpr,
-          a: Math.random() * Math.PI * 2,              // twinkle phase
-          sp: Math.random() * 0.02 + 0.008,
-          gold: Math.random() > 0.22                   // a few red embers
-        });
-      }
-    }
-    function wrap(v, m) { return ((v % m) + m) % m; }
-    function draw() {
-      ctx.clearRect(0, 0, W, H);
-      px += (tx - px) * 0.05; py += (ty - py) * 0.05;
-      var scrollShift = scrollY * dpr;
-      for (var i = 0; i < parts.length; i++) {
-        var p = parts[i];
-        p.x += p.vx; p.y += p.vy; p.a += p.sp;
-        if (p.y < -H) p.y += H;                        // keep numbers small
-        var x = wrap(p.x - px * 60 * p.z * dpr, W + 40) - 20;
-        var y = wrap(p.y - py * 40 * p.z * dpr - scrollShift * p.z * 0.35, H + 40) - 20;
-        var tw = 0.35 + Math.abs(Math.sin(p.a)) * 0.65;   // twinkle
-        ctx.globalAlpha = tw * (0.35 + p.z * 0.65);
-        ctx.drawImage(p.gold ? GOLD : RED, x - p.s / 2, y - p.s / 2, p.s, p.s);
-      }
-      ctx.globalAlpha = 1;
-      raf = requestAnimationFrame(draw);
-    }
-    function start() { if (!raf) raf = requestAnimationFrame(draw); }
-    function stop() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
-
-    size(); seed(); start();
-    if (fine) addEventListener("pointermove", function (e) {
-      tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5;
-    }, { passive: true });
-    addEventListener("resize", onFrame(function () { size(); seed(); }), { passive: true });
-    // never burn CPU on a tab nobody is looking at
-    document.addEventListener("visibilitychange", function () {
-      document.hidden ? stop() : start();
-    });
-  }
+  var SP = window.SPScroll;           // ux.js: one clock for everything that follows the scroll
+  if (!SP) return;
 
   /* ---------- C · SPARKLE BURST ---------- */
   function sparkles() {
@@ -260,26 +165,6 @@
     }, { passive: true });
   }
 
-  /* ---------- G · SCROLL PARALLAX ---------- */
-  function parallax() {
-    if (reduced || small) return;
-    var items = $$(".hero-photo,.hero-media,.parents-media,.about-media");
-    if (!items.length) return;
-    items.forEach(function (el) { el.classList.add("fx-par"); });
-    var run = onFrame(function () {
-      var vh = innerHeight;
-      items.forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > vh + 200) return;   // offscreen: skip
-        var mid = r.top + r.height / 2;
-        var off = ((mid - vh / 2) / vh) * -26;             // max ±26px
-        el.style.setProperty("--py", off.toFixed(1) + "px");
-      });
-    });
-    addEventListener("scroll", run, { passive: true });
-    run();
-  }
-
   /* ---------- H · REVEAL OBSERVER ---------- */
   var io = null;
   function observe() {
@@ -293,10 +178,10 @@
       io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
           if (!en.isIntersecting) return;
-          en.target.classList.add("in");
+          SP.reveal(en.target);
           io.unobserve(en.target);
         });
-      }, { threshold: 0.08, rootMargin: "0px 0px -60px 0px" });
+      }, { rootMargin: "0px 0px 4% 0px" });
     }
     targets.forEach(function (el) { io.observe(el); });   // re-observing is a no-op
   }
@@ -335,6 +220,7 @@
       el.appendChild(box);
     }
 
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { el.classList.toggle("off", !en[en.length - 1].isIntersecting); }).observe(el);
     if (!fine || reduced) return;
     var area = el.closest("section") || el;
     follow(area, function (nx, ny) {
@@ -347,13 +233,14 @@
      Reports the pointer as -0.5…0.5 relative to `ref`'s centre (scaled by
      the viewport), and eases back to 0 when the pointer leaves `area`. */
   function follow(area, apply, ref) {
-    var x = 0, y = 0, tx = 0, ty = 0, raf = null;
-    function step() {
-      x += (tx - x) * 0.08; y += (ty - y) * 0.08;
+    var x = 0, y = 0, tx = 0, ty = 0, raf = null, last = 0;
+    function step(now) {
+      var k = 1 - Math.exp(-Math.min(50, now - last || 16) / 70); last = now;   // same pace at any frame rate
+      x += (tx - x) * k; y += (ty - y) * k;
       apply(x, y);
-      raf = (Math.abs(tx - x) + Math.abs(ty - y) > 0.001) ? requestAnimationFrame(step) : null;
+      raf = (Math.abs(tx - x) + Math.abs(ty - y) > 0.002) ? requestAnimationFrame(step) : null;
     }
-    function aim(a, b) { tx = a; ty = b; if (!raf) raf = requestAnimationFrame(step); }
+    function aim(a, b) { tx = a; ty = b; if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } }
     area.addEventListener("pointermove", function (e) {
       var r = (ref || area).getBoundingClientRect();
       aim((e.clientX - (r.left + r.width / 2)) / innerWidth,
@@ -408,25 +295,26 @@
 
   /* ---------- J · KINETIC MARQUEE ---------- */
   /* The disciplines strip answers the scroll: faster when the page moves
-     fast, and it runs backwards while you scroll up. It eases back to its
-     resting speed on its own, and the loop stops once it has settled. */
+     fast, and backwards while you scroll up. The browser runs the strip by
+     itself; it is only told a new speed when that speed has really changed,
+     and only while the strip is on screen. */
   function kineticMarquee() {
-    if (reduced) return;
     var m = document.querySelector(".marquee");
-    if (!m || !m.getAnimations) return;
-    var last = scrollY, rate = 1, target = 1, raf = null;
-    function step() {
-      target += (1 - target) * 0.04;                 // decay toward resting speed
-      rate += (target - rate) * 0.15;
-      m.getAnimations().forEach(function (a) { a.playbackRate = rate; });
-      raf = (Math.abs(rate - 1) > 0.01) ? requestAnimationFrame(step) : null;
+    if (reduced || !m || !m.getAnimations || !("IntersectionObserver" in window)) return;
+    var run = null, told = 1, seen = false, back = 0;
+    function tell(r) {
+      run = run || m.getAnimations()[0]; if (!run || Math.abs(r - told) < 0.6) return;
+      told = r; run.updatePlaybackRate(r);
     }
-    addEventListener("scroll", function () {
-      var v = scrollY - last; last = scrollY;
-      var boost = Math.min(Math.abs(v) / 14, 4);
-      target = (v < 0 ? -1 : 1) * (1 + boost);
-      if (!raf) raf = requestAnimationFrame(step);
-    }, { passive: true });
+    new IntersectionObserver(function (en) {
+      seen = en[en.length - 1].isIntersecting;
+      if (run) { if (seen) run.play(); else run.pause(); }
+    }).observe(m);
+    SP.follow(function () {
+      if (!seen) return;
+      tell((SP.v < 0 ? -1 : 1) * (1 + Math.min(4, Math.round(Math.abs(SP.v) * 1.4))));
+      clearTimeout(back); back = setTimeout(function () { told = 9; tell(1); }, 260);   // the page has stopped: resting speed
+    });
   }
 
   /* ---------- L · BELT-RANK PROGRESS ---------- */
@@ -435,15 +323,12 @@
   function beltProgress() {
     var ranks = ["white", "yellow", "orange", "green", "blue", "brown", "black"];
     var bar = null, last = -1;
-    var paint = onFrame(function () {
+    SP.follow(function () {
       bar = bar || document.getElementById("sp-progress");
       if (!bar) return;
-      var h = document.documentElement.scrollHeight - innerHeight;
-      var r = Math.min(ranks.length - 1, Math.floor((h > 0 ? scrollY / h : 0) * ranks.length));
+      var r = Math.max(0, Math.min(ranks.length - 1, Math.floor(SP.y / SP.max * ranks.length)));
       if (r !== last) { last = r; bar.setAttribute("data-belt", ranks[r]); }
     });
-    addEventListener("scroll", paint, { passive: true });
-    setTimeout(paint, 300);
   }
 
   /* ---------- M · NAV MAGIC LINE ---------- */
@@ -467,36 +352,9 @@
       a.addEventListener("focus", function () { to(a); });
     });
     nav.addEventListener("mouseleave", home);
-    addEventListener("resize", onFrame(home), { passive: true });
+    SP.onsize(home);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(home);
     home();
-  }
-
-  /* ---------- N · CURSOR RING ---------- */
-  /* A gold ring trails the pointer and swells over anything clickable. The
-     native cursor stays visible — this adds to it, never replaces it. Mouse
-     and trackpad only; off with reduced motion; idle when the pointer is. */
-  function cursorRing() {
-    if (!fine || reduced) return;
-    var ring = document.createElement("div");
-    ring.id = "sp-cursor"; ring.setAttribute("aria-hidden", "true");
-    document.body.appendChild(ring);
-    var x = -100, y = -100, tx = -100, ty = -100, raf = null;
-    function step() {
-      x += (tx - x) * 0.2; y += (ty - y) * 0.2;
-      ring.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)";
-      raf = (Math.abs(tx - x) + Math.abs(ty - y) > 0.3) ? requestAnimationFrame(step) : null;
-    }
-    document.addEventListener("pointermove", function (e) {
-      if (e.pointerType !== "mouse") return;
-      tx = e.clientX; ty = e.clientY;
-      ring.classList.add("on");
-      var t = e.target.closest ? e.target : null;
-      ring.classList.toggle("big", !!(t && t.closest("a,button,.btn,[role='button'],label[for],summary")));
-      ring.classList.toggle("off", !!(t && t.closest("input,textarea,select,[contenteditable]")));
-      if (!raf) raf = requestAnimationFrame(step);
-    }, { passive: true });
-    document.addEventListener("mouseleave", function () { ring.classList.remove("on"); });
   }
 
   /* ---------- O · FOOTER WORDMARK ---------- */
@@ -527,23 +385,21 @@
 
   /* ---------- INIT ---------- */
   function init() {
-    dustField();
     sparkles();
     tag();
     spotlight();
-    parallax();
     heroStage();
     pageStage();
     kineticMarquee();
     buttons3d();
     beltProgress();
     navLine();
-    cursorRing();
     footerWord();
     safetyNet();
     if ("MutationObserver" in window) {
       var t;
-      new MutationObserver(function () {
+      new MutationObserver(function (list) {
+        if (!SP.brings(list)) return;
         clearTimeout(t);
         t = setTimeout(function () { tag(); safetyNet(); }, 150);   // re-tag injected/rewritten content
       }).observe(document.body, { childList: true, subtree: true });

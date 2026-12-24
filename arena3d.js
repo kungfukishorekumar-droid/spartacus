@@ -9,12 +9,16 @@
      D  Shader            G  Stages, input, frame loop
 
    How it works
-   - ONE hidden WebGL2 canvas renders every object, then the result is
-     copied into a small 2D canvas inside each stage. One GPU context for
-     the page, normal stacking and scrolling, nothing to keep in sync.
+   - ONE hidden WebGL2 canvas draws every object on screen side by side, then
+     one picture of it is shared out to a small 2D canvas inside each stage.
+     One GPU context for the page, normal stacking and scrolling, nothing to
+     keep in sync.
+   - 30 pictures a second; as many as the screen shows while an object is
+     being touched, none while the reader flicks past.
    - Starts after load, when the browser is idle. A model is built in a
      Web Worker the first time its stage comes near the screen.
-   - Only on-screen stages are drawn. Hidden tab: nothing runs.
+   - Only on-screen stages are drawn. Hidden tab, or nobody there for a
+     while: nothing runs.
    - If a frame is slow, resolution drops; if it stays slow, the objects
      hold still. If WebGL2 is missing or anything throws,
      the flat icon that was already there simply stays.
@@ -25,10 +29,11 @@
 
   /* ---------- A · GUARDS ---------- */
   // This same file also runs as a Web Worker that only models the geometry (see F)
-  var WORKER = typeof document === "undefined", hosts, reduced, fine, small, src;
+  var WORKER = typeof document === "undefined", hosts, reduced, fine, small, src, SP;
   if (!WORKER) {
     hosts = Array.prototype.slice.call(document.querySelectorAll("[data-a3]"));
-    if (!hosts.length) return;
+    SP = window.SPScroll;                                   // ux.js: the one clock for the scroll
+    if (!hosts.length || !SP) return;
     reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
     small = matchMedia("(max-width: 899px)").matches;
@@ -501,8 +506,10 @@
   }
   var gl, glc, prog, U = {}, cache = {};
   function initGL() {
-    glc = document.createElement("canvas"); glc.width = glc.height = 16;
-    gl = glc.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: "low-power", failIfMajorPerformanceCaveat: true });
+    var how = { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: "low-power", failIfMajorPerformanceCaveat: true };
+    // an off-screen canvas hands its picture over without copying it; older browsers get a hidden one
+    try { glc = new OffscreenCanvas(16, 16); gl = glc.transferToImageBitmap && glc.getContext("webgl2", how); } catch (_) {}
+    if (!gl) { glc = document.createElement("canvas"); glc.width = glc.height = 16; gl = glc.getContext("webgl2", how); }
     if (!gl) return false;
     prog = gl.createProgram();
     [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(function (q) {
@@ -549,11 +556,20 @@
       worker.onerror = function (e) { if (e.preventDefault) e.preventDefault(); worker = null; asked = {}; ready(); };
     } catch (_) { worker = null; }
   }
+  /* the sheet: every object of this frame gets its own rectangle, next to one another */
+  function sheet(list) {
+    var x = 0, y = 0, row = 0, W = 0;
+    list.forEach(function (st) {
+      var w = st.cv.width, h = st.cv.height; if (x && x + w > 4096) { x = 0; y += row; row = 0; }
+      st.x = x; st.y = y; x += w; row = max(row, h); W = max(W, x);
+    });
+    var H = y + row, a = glc.width * glc.height;
+    if (glc.width < W || glc.height < H || a > 2.5 * W * H) { glc.width = W; glc.height = H; }
+    gl.disable(gl.SCISSOR_TEST); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.SCISSOR_TEST);
+  }
   function render(st, s) {
     var w = st.cv.width, h = st.cv.height, def = MODELS[st.name], parts = cache[st.name], p = def.pose(s);
-    if (glc.width < w || glc.height < h) { glc.width = max(glc.width, w); glc.height = max(glc.height, h); }
-    gl.viewport(0, 0, w, h); gl.enable(gl.SCISSOR_TEST); gl.scissor(0, 0, w, h);
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.viewport(st.x, st.y, w, h); gl.scissor(st.x, st.y, w, h);
     // the model's height fills the stage; a narrow stage backs the camera off instead of cropping
     var fov = 0.46, asp = w / h, D = def.fit / Math.tan(fov / 2) / min(1, asp * (def.slim || 1.15)) / (st.zoom || 1), f = 1 / Math.tan(fov / 2), n = 0.1, z = 40;
     var P = [f / asp,0,0,0, 0,f,0,0, 0,0,(z + n) / (n - z),-1, 0,0,2 * z * n / (n - z),0];
@@ -563,19 +579,27 @@
       gl.uniformMatrix4fv(U.uM, false, mul(p.root, p.parts[i] || I));
       gl.bindVertexArray(parts[i].vao); gl.drawElements(gl.TRIANGLES, parts[i].n, gl.UNSIGNED_INT, 0);
     }
-    st.ctx.clearRect(0, 0, w, h);
-    st.ctx.drawImage(glc, 0, glc.height - h, w, h, 0, 0, w, h);
+  }
+  function share(list) {
+    var H = glc.height, pic = glc.transferToImageBitmap ? glc.transferToImageBitmap() : glc;
+    list.forEach(function (st) {
+      var w = st.cv.width, h = st.cv.height;
+      st.ctx.clearRect(0, 0, w, h); st.ctx.drawImage(pic, st.x, H - st.y - h, w, h, 0, 0, w, h);
+      if (!st.live) { st.live = true; st.host.classList.add("a3-live"); }
+    });
+    if (pic.close) pic.close();
   }
 
   /* ---------- G · STAGES, INPUT, FRAME LOOP ---------- */
-  var stages = [], quality = min(window.devicePixelRatio || 1, small ? 1.6 : 2), raf = 0, t0 = 0, last = 0, slow = 0, frozen = false;
-  var ptr = { x: 0, y: 0, tx: 0, ty: 0 }, vel = 0, lastY = scrollY, built = false;
+  var stages = [], quality = min(window.devicePixelRatio || 1, 1.5), raf = 0, t0 = 0, last = 0, seen = 0, lag = 0, slow = 0, frozen = false;
+  var ptr = { x: 0, y: 0, tx: 0, ty: 0 }, vel = 0, lastY = 0, built = false;
+  function ease(t, tau) { return 1 - Math.exp(-t / tau); }  // how far to move in t seconds: the same pace at any frame rate
 
   function Stage(host) {
     var st = this; st.host = host; st.name = host.getAttribute("data-a3"); st.zoom = parseFloat(host.getAttribute("data-a3-zoom")) || 1;
     st.on = false; st.live = false; st.hover = 0; st.hoverT = 0; st.drag = 0; st.dragV = 0; st.c = 0; st.jolt = 0; st.born = 0; st.seed = stages.length * 1.7;
     var cv = st.cv = document.createElement("canvas"); cv.className = "a3-cv"; cv.setAttribute("aria-hidden", "true");
-    st.ctx = cv.getContext("2d"); host.appendChild(cv);
+    st.ctx = cv.getContext("2d"); host.appendChild(cv); st.fresh = false; st.across = !!host.closest(".hx-art");
     var card = host.closest(".hx-art,.ink-prog,.hx-final-card,.blog-cta") || host;
     if (fine) {
       card.addEventListener("pointerenter", function () { st.hoverT = 1; st.jolt = 1; });
@@ -588,45 +612,51 @@
       ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (n) { host.addEventListener(n, function () { x0 = null; host.classList.remove("is-drag"); }); });
     }
   }
+  /* measured when it first appears and when the page changes size, never while it scrolls */
   Stage.prototype.size = function () {
+    if (this.fresh) return true;
     var w = this.cv.clientWidth, h = this.cv.clientHeight; if (!w || !h) return false;
     var q = min(quality, 1400 / max(w, h)), W = Math.round(w * q), H = Math.round(h * q);
     if (this.cv.width !== W || this.cv.height !== H) { this.cv.width = W; this.cv.height = H; }
-    return true;
+    return (this.fresh = true);
+  };
+  /* where it stands on screen; false: nothing of it can be seen */
+  Stage.prototype.look = function () {
+    var b = this.box = this.cv.getBoundingClientRect();
+    return reduced || !(b.right < 0 || b.left > SP.vw || b.bottom < 0 || b.top > SP.vh);
   };
   Stage.prototype.draw = function (t, dt) {
-    if (!this.size()) return;
-    var b = this.cv.getBoundingClientRect(), across = !!this.host.closest(".hx-art");
-    if (b.right < 0 || b.left > innerWidth || b.bottom < 0 || b.top > innerHeight) { if (!reduced) return; }
-    var kx = clamp(((b.left + b.width / 2) / innerWidth - 0.5) * 2, -1, 1), ky = clamp(((b.top + b.height / 2) / innerHeight - 0.5) * 2, -1, 1);
-    var k = across ? kx : ky, c = 1 - Math.pow(abs(k), 1.3), e = 1 - Math.pow(0.002, dt);
+    var b = this.box, kx = clamp(((b.left + b.width / 2) / SP.vw - 0.5) * 2, -1, 1), ky = clamp(((b.top + b.height / 2) / SP.vh - 0.5) * 2, -1, 1);
+    var k = this.across ? kx : ky, c = 1 - Math.pow(abs(k), 1.3), e = 1 - Math.pow(0.002, dt);
     if (!this.live) { this.born = t; this.c = 0; }
     this.c += ((reduced ? 1 : c) - this.c) * (reduced ? 1 : 1 - Math.pow(0.02, dt));
     this.hover += (this.hoverT - this.hover) * e; this.jolt *= Math.pow(0.25, dt);
-    if (!this.host.classList.contains("is-drag")) { this.drag += this.dragV * 0.9; this.dragV *= Math.pow(0.05, dt); }
-    var a = reduced ? 1 : clamp((t - this.born) / 1.3, 0, 1);
+    if (!this.host.classList.contains("is-drag")) { this.drag += this.dragV * min(1.8, dt * 54); this.dragV *= Math.pow(0.05, dt); }
+    var a = reduced ? 1 : clamp((t - this.born) / 1.1, 0, 1);
     render(this, { t: reduced ? 0.6 : t + this.seed, c: this.c, k: reduced ? 0 : k, h: this.hover, v: vel, px: ptr.x, py: ptr.y, drag: this.drag, jolt: this.jolt, "in": 1 - Math.pow(1 - a, 4) });
-    if (!this.live) { this.live = true; this.host.classList.add("a3-live"); }
   };
+  function paint(list, t, dt) {
+    list = list.filter(function (st) { return st.size() && st.look(); });       // all the measuring first, then all the drawing
+    if (!list.length) return;
+    sheet(list); list.forEach(function (st) { st.draw(t, dt); }); share(list);
+  }
 
   function tick(now) {
     raf = 0;
-    var t = (now - t0) / 1000, dt = clamp(t - last, 0.001, 0.1); last = t;
-    ptr.x += (ptr.tx - ptr.x) * 0.06; ptr.y += (ptr.ty - ptr.y) * 0.06;
-    var y = scrollY; vel += (clamp((y - lastY) / 60, -1, 1) - vel) * 0.12; lastY = y;
-    built = false;
-    var any = false;
-    try {
-      for (var i = 0; i < stages.length; i++) {
-        var st = stages[i]; if (!st.on) continue; any = true;
-        if (request(st.name)) st.draw(t, dt);
-      }
-    } catch (err) { shutdown(err); return; }
-    // slow device: draw fewer pixels first, then hold still
-    if (!built && dt < 0.1) slow = dt > 0.03 ? slow + 1 : max(0, slow - 0.5);
-    if (slow > 40) { slow = 0; if (quality > 1) quality = max(1, quality - 0.4); else if (dt > 0.045) { frozen = true; return; } }
-    if (any) go();
+    var t = (now - t0) / 1000, ms = now - seen, list = stages.filter(function (s) { return s.on; }); seen = now;
+    if (!list.length || now - SP.touched > 45000) return;
+    var hot = list.some(function (s) { return s.hoverT || s.hover > 0.05 || abs(s.dragV) > 0.002; });
+    // slow device: draw fewer pixels first, then hold still. Compared with what this browser gave before (SP.base)
+    lag = ms > 99 || built ? 0 : lag ? lag + (ms - lag) * 0.08 : ms; slow = lag > max(24, SP.base * 1.6) ? slow + 1 : max(0, slow - 0.5);
+    if (slow > 45) { slow = 0; if (quality > 1) { quality = max(1, quality - 0.3); restage(); } else if (lag > SP.base * 2.4) { frozen = true; return; } }
+    if (t - last < (hot ? 0 : 0.031) - 0.005 || (SP.fast() && list.every(function (s) { return s.live; }))) return go();
+    var dt = clamp(t - last, 0.001, 0.1), y = SP.y; last = t; built = false;
+    ptr.x += (ptr.tx - ptr.x) * ease(dt, 0.26); ptr.y += (ptr.ty - ptr.y) * ease(dt, 0.26);
+    vel += (clamp((y - lastY) / dt / 3600, -1, 1) - vel) * ease(dt, 0.13); lastY = y;
+    try { paint(list.filter(function (s) { return request(s.name); }), t, dt); } catch (err) { shutdown(err); return; }
+    go();
   }
+  function restage() { stages.forEach(function (s) { s.fresh = false; }); }
   function go() { if (!raf && !frozen && !document.hidden) raf = requestAnimationFrame(tick); }
   var ready = go;
   function shutdown(err) {
@@ -640,11 +670,12 @@
   }
   function run() {
     glc.addEventListener("webglcontextlost", function (e) { e.preventDefault(); shutdown(); });
+    SP.onsize(function () { restage(); go(); }); SP.wake.push(go); lastY = SP.y;
     hosts.forEach(function (h) { if (MODELS[h.getAttribute("data-a3")]) stages.push(new Stage(h)); });
     t0 = performance.now(); last = 0; if (src) openWorker();
     if (reduced) {                                         // stills: drawn once, again on resize
-      var stills = function () { try { stages.forEach(function (s) { built = false; request(s.name); if (cache[s.name]) s.draw(1, 1); }); } catch (e) { shutdown(e); } };
-      ready = stills; stills(); var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(stills, 200); }, { passive: true });
+      var stills = function () { try { stages.forEach(function (s) { built = false; request(s.name); if (cache[s.name]) paint([s], 1, 1); }); } catch (e) { shutdown(e); } };
+      ready = stills; stills(); SP.onsize(function () { restage(); stills(); });
       return;
     }
     var io = new IntersectionObserver(function (es) {
