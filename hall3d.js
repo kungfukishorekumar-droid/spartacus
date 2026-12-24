@@ -164,7 +164,7 @@
   }
 
   /* ---------- shaders ---------- */
-  var LIGHT = document.getElementById("blogPost") ? ".95" : "1.25";   // lamps burn lower behind long reading
+  var LIGHT = "1.25";   // lamp strength, the same on every page
   var VS = "#version 300 es\nlayout(location=0)in vec3 aP;layout(location=1)in vec3 aN;layout(location=2)in vec3 aC;layout(location=3)in float aM;" +
     "uniform mat4 uV;uniform float uZ,uF,uT,uW;out vec3 vP,vN,vC;out float vM;" +
     "void main(){vec3 p=aP;p.z+=uZ;if(aM>=5.){float w=aM-5.;p.z+=w*(sin(uT*1.3+aP.y*2.4+uZ)*.13+uW*.5);p.x+=w*sin(uT*.9+aP.y*1.7+uZ)*.05;}" +
