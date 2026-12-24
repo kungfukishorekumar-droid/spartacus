@@ -164,6 +164,7 @@
   }
 
   /* ---------- shaders ---------- */
+  var LIGHT = document.getElementById("blogPost") ? ".95" : "1.25";   // lamps burn lower behind long reading
   var VS = "#version 300 es\nlayout(location=0)in vec3 aP;layout(location=1)in vec3 aN;layout(location=2)in vec3 aC;layout(location=3)in float aM;" +
     "uniform mat4 uV;uniform float uZ,uF,uT,uW;out vec3 vP,vN,vC;out float vM;" +
     "void main(){vec3 p=aP;p.z+=uZ;if(aM>=5.){float w=aM-5.;p.z+=w*(sin(uT*1.3+aP.y*2.4+uZ)*.13+uW*.5);p.x+=w*sin(uT*.9+aP.y*1.7+uZ)*.05;}" +
@@ -187,7 +188,7 @@
     "float bk=max(0.,1.-abs(uEnd-vP.z)/16.)*uX;c+=vC*vec3(1.,.12,.06)*bk*max(-vN.z*.6+.4,.0)*.9+vec3(1.,.13,.06)*bk*.35*pow(1.-abs(dot(n,v)),3.);" +
     "if(vM>=5.)c+=vC*.12;}" +
     "vec3 fog=mix(vec3(.010,.006,.008),vec3(.13,.018,.014),smoothstep(-30.,-4.,-abs(uEnd-vP.z))*uX);c=mix(fog,c,exp(-pow(d*.052,1.7)));" +
-    "if(uF<0.)c*=exp(-vP.y*.45)*.55;c*=.95;c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);o=vec4(pow(clamp(c,0.,1.),vec3(.4545)),1.);}";
+    "if(uF<0.)c*=exp(-vP.y*.45)*.55;c*=" + LIGHT + ";c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);o=vec4(pow(clamp(c,0.,1.),vec3(.4545)),1.);}";
   var FF = "#version 300 es\nprecision highp float;in vec3 vP,vN,vC;in float vM;uniform vec3 uE;uniform float uT,uF,uEnd,uX;out vec4 o;" +
     "float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}" +
     "float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}" +
@@ -197,7 +198,7 @@
     "vec3 c=vec3(.075,.034,.018)*(.55+.9*g)*(.7+.3*h(vec2(id,3.)))*s*mix(.3,1.,seam);" +
     "float bk=max(0.,1.-abs(uEnd-vP.z)/18.)*uX;c+=vec3(.5,.03,.015)*bk*.16*exp(-abs(vP.x)*.35);" +
     "vec3 fog=mix(vec3(.010,.006,.008),vec3(.13,.018,.014),smoothstep(-30.,-4.,-abs(uEnd-vP.z))*uX);float f=exp(-pow(d*.052,1.7));c=mix(fog,c,f);" +
-    "c*=.95;c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);float al=mix(.88,.42,clamp(fr+.08*g,0.,1.));o=vec4(pow(c,vec3(.4545))*al,al);}";
+    "c*=" + LIGHT + ";c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);float al=mix(.88,.42,clamp(fr+.08*g,0.,1.));o=vec4(pow(c,vec3(.4545))*al,al);}";
   /* soft halo round every lantern */
   var VG = "#version 300 es\nlayout(location=0)in vec3 aP;uniform mat4 uV;uniform vec3 uC;uniform vec2 uS;out vec2 q;void main(){q=aP.xy;vec4 c=uV*vec4(uC,1.);c.xy+=aP.xy*uS;gl_Position=c;}";
   var FG = "#version 300 es\nprecision mediump float;in vec2 q;uniform float uA;out vec4 o;void main(){float r=max(0.,1.-length(q));o=vec4(vec3(1.,.36,.12)*r*r*r*uA,0.);}";
