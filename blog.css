@@ -391,7 +391,7 @@ figure.bimg-fig figcaption{color:var(--muted);font-size:.82rem;margin-top:8px;te
 /* Credibility line — who wrote these, stated plainly (also good for AEO) */
 .blog-hero-stats{
   display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
-  gap:8px 16px;margin:0 auto 18px;color:var(--muted);
+  gap:8px 16px;margin:0 auto 18px;color:#e6dcd8;
   font-family:var(--font-head);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;
 }
 .blog-hero-stats b{color:var(--gold-2);font-weight:600}
