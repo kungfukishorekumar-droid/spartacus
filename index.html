@@ -27,15 +27,15 @@
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/oswald.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" as="image" href="assets/kishore.webp?v=5" imagesrcset="assets/kishore-640.webp?v=5 640w, assets/kishore-800.webp?v=5 800w, assets/kishore.webp?v=5 1000w" imagesizes="(max-width: 899px) 100vw, 46vw" type="image/webp" fetchpriority="high" />
-<link rel="stylesheet" href="styles.css?v=df362d1538" />
-<link rel="preload" as="style" href="ux.css?v=6d6eccefc6" onload="this.onload=null;this.rel='stylesheet'" />
-<link rel="preload" as="style" href="fx.css?v=64e4077400" onload="this.onload=null;this.rel='stylesheet'" />
-<link rel="preload" as="style" href="hall3d.css?v=ef08397d68" onload="this.onload=null;this.rel='stylesheet'" />
+<link rel="preload" as="image" href="assets/kishore-cut-1000.webp?v=1" imagesrcset="assets/kishore-cut-640.webp?v=1 640w, assets/kishore-cut-800.webp?v=1 800w, assets/kishore-cut-1000.webp?v=1 1000w" imagesizes="(max-width: 899px) 100vw, 46vw" type="image/webp" fetchpriority="high" />
+<link rel="stylesheet" href="styles.css?v=8736e74a88" />
+<link rel="preload" as="style" href="ux.css?v=dd59db01ed" onload="this.onload=null;this.rel='stylesheet'" />
+<link rel="preload" as="style" href="fx.css?v=ff190d8419" onload="this.onload=null;this.rel='stylesheet'" />
+<link rel="preload" as="style" href="belt3d.css?v=46c36c9aa8" onload="this.onload=null;this.rel='stylesheet'" />
 <link rel="preload" as="style" href="arena3d.css?v=9f14197578" onload="this.onload=null;this.rel='stylesheet'" />
-<link rel="stylesheet" href="ink.css?v=8d76a55f3e" />
-<link rel="stylesheet" href="home.css?v=4acf36e01e" />
-<noscript><link rel="stylesheet" href="ux.css?v=6d6eccefc6" /><link rel="stylesheet" href="fx.css?v=64e4077400" /></noscript>
+<link rel="stylesheet" href="ink.css?v=60cd1a4afc" />
+<link rel="stylesheet" href="home.css?v=1b1dee9d3f" />
+<noscript><link rel="stylesheet" href="ux.css?v=dd59db01ed" /><link rel="stylesheet" href="fx.css?v=ff190d8419" /></noscript>
 <script src="site-base.js?v=77c6f0a5fa" defer></script>
 <script src="app.js?v=35d61951fe" defer></script>
 <script src="analytics.js?v=25bf09a0ac" defer></script>
@@ -43,8 +43,8 @@
 <script src="ux.js?v=db34725392" defer></script>
 <script src="ink.js?v=e16f11b240" defer></script>
 <script src="fx.js?v=b5af4a747b" defer></script>
-<script src="arena3d.js?v=7792b98f38" defer></script>
-<script src="hall3d.js?v=2258b36135" defer></script>
+<script src="arena3d.js?v=bcd1d0895d" defer></script>
+<script src="belt3d.js?v=c3c16dc577" defer></script>
 <!-- WarriorCRM: visitor tracking + lead backup. See CRM repo CONNECT-WEBSITES.md -->
 <script src="https://crm.spartacusmartialarts.com/warriorcrm.js" data-site="spartacusmartialarts.com" data-track="off" defer></script>
 <script type="application/ld+json">
@@ -123,13 +123,13 @@
 }
 </script>
 </head>
-<body class="page-home ink">
+<body class="page-home ink" data-belt="-.36,-.26,-.12,.05,.36,.80,.86" data-belt-m="-1,-.95,-.90,-.55,.75,1.1,.60">
 <main>
 <!-- ============================ HERO ============================ -->
 <section class="hero hx-hero" id="hero">
   <div class="hero-portrait">
     <picture>
-      <source srcset="assets/kishore-640.webp?v=5 640w, assets/kishore-800.webp?v=5 800w, assets/kishore.webp?v=5 1000w" sizes="(max-width: 899px) 100vw, 46vw" type="image/webp" />
+      <source srcset="assets/kishore-cut-640.webp?v=1 640w, assets/kishore-cut-800.webp?v=1 800w, assets/kishore-cut-1000.webp?v=1 1000w" sizes="(max-width: 899px) 100vw, 46vw" type="image/webp" />
       <img src="assets/kishore.jpg?v=5" alt="Coach Kishore Kumar — National Wushu Medalist and martial arts trainer in Chennai" width="1000" height="1250" fetchpriority="high" decoding="async" />
     </picture>
   </div>

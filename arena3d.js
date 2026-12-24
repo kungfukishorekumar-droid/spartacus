@@ -16,7 +16,7 @@
      Web Worker the first time its stage comes near the screen.
    - Only on-screen stages are drawn. Hidden tab: nothing runs.
    - If a frame is slow, resolution drops; if it stays slow, the objects
-     hold still. If WebGL2 is missing, Save-Data is on or anything throws,
+     hold still. If WebGL2 is missing or anything throws,
      the flat icon that was already there simply stays.
    - Reduced motion: each object is drawn once, as a still.
    ============================================================ */
@@ -29,8 +29,6 @@
   if (!WORKER) {
     hosts = Array.prototype.slice.call(document.querySelectorAll("[data-a3]"));
     if (!hosts.length) return;
-    var conn = navigator.connection || {};
-    if (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "")) return;
     reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
     small = matchMedia("(max-width: 899px)").matches;

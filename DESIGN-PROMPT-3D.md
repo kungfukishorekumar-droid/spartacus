@@ -49,7 +49,7 @@ On the Programs page the visitor can drag each object to turn it.
 - One GPU context for the whole page, drawn into a small canvas per object.
 - Starts only after the page has loaded and is idle; only on-screen objects are drawn;
   paused in hidden tabs; resolution drops by itself on slow devices.
-- The existing icon stays as the fallback: no WebGL2, Save-Data, or an error means
+- The existing icon stays as the fallback: no WebGL2 or an error means
   the visitor sees today's site.
 - `prefers-reduced-motion`: objects appear as still images.
 - 3D is decorative: `aria-hidden`, never focusable, never the only way to do anything.
@@ -63,15 +63,29 @@ allowed, because its colour would claim a result that has not been stated.
 - WhatsApp buttons, trial form and page tracking work exactly as before.
 - No console errors, on desktop and phone sizes, on all five pages.
 
-## Part 2 — The Hall: the entire site as one 3D place
+## Part 2 — The belt and the cape: the background of the entire site
 
-Turn the page background into a real place: a night training hall. Scrolling walks the visitor down it, past
-red pillars, paper screens, swinging lanterns, spear racks, drums, bags, wooden dummies and banners, to a red sun
-behind the gate, which stands behind the final call to action. Same hall on every page and on the blog.
+The owner did not like the earlier background (a dark training hall). Replace it with one idea that belongs to
+this academy: **one real belt runs down every page, in front of the Spartacus cape.** The visitor scrolls from the
+white belt to the black belt.
 
-- Text, links, forms, headings and schema stay ordinary HTML in front of the scene. No copy changes.
-- Bright while walking, dim when the visitor stops to read; dimmer still on articles.
-- Moving between pages feels like walking into the next room.
-- Own WebGL2 renderer (`hall3d.js`), starts after load, never blocks. Slow device: fewer pixels, then scroll-only motion.
-- No WebGL2, Save-Data, 2g, lost context or missing CSS: the plain dark background. Reduced motion: one still.
-- Banners carry a plain gold ring only: no invented emblems, lettering, medals or credentials.
+- **The belt.** A real 3D ribbon: woven cotton, stitched edges, folds, light and shadow. White, yellow, orange,
+  green, blue, brown, black, sewn together with gold bars. Lettered "Spartacus Martial Arts ✦ We Born To Win".
+- **The cape.** The silk of the logo: red, royal blue, red, sewn on the diagonal with a twisted gold cord. The cloth
+  moves at half the speed of the page. No purple blends.
+- **Words come first.** The belt plans its route around the text and cards on each page. Where it must pass behind
+  text it sinks into the cape and the cape darkens. Body text keeps at least 4.5:1 contrast.
+- **The coach** stands in front as a clean cut-out (background removed only; nothing about the person changed).
+- **Graphic design.** Gold is the action colour, because red disappears on a red cape. Second action: black with a
+  gold rim. WhatsApp: bright green with dark lettering. Brush strokes are black ink. The disciplines ribbon is a
+  stitched black belt.
+- **Motion.** The belt whips in when a page opens and sways after that; the hero opens with a gold wipe; moving to
+  another page is one diagonal gold sword cut.
+- Text, links, forms, headings and schema stay ordinary HTML in front. No copy changes.
+- Own WebGL2 renderer (`belt3d.js`), starts after load, never blocks. Slow device: fewer pixels, then scroll-only motion.
+- No WebGL2, lost context or missing CSS: a still red cape. Reduced motion: the belt lies still. A slow connection
+  or data saver changes nothing: the scene is drawn on the device and downloads no further file.
+- The belt shows the ranks as colours only. It never claims a grade, a medal or a result for anyone.
+
+Per page, on `<body>`: `data-belt` (first seven positions of the belt, left −1 … right 1, a row every 0.4 screens),
+`data-belt-m` (the same for phones) and `data-belt-words` (other lettering). All are optional.

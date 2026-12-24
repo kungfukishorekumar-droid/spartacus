@@ -18,15 +18,13 @@
   min-height:calc(100svh - var(--hdr));border-bottom:0;
 }
 .page-home .hx-hero .hero-portrait{width:46%}
-.page-home .hx-hero .hero-portrait::after{background:
-  linear-gradient(90deg,var(--black) 0%,rgba(8,8,9,.6) 10%,rgba(8,8,9,.1) 26%,rgba(8,8,9,0) 42%),
-  linear-gradient(0deg,var(--black) 0%,rgba(8,8,9,.5) 14%,rgba(8,8,9,0) 34%)}
-/* desktop: the portrait dissolves into the page instead of ending on a hard edge */
+/* the coach is a cut-out: the 3D belt and cape behind the page show around him.
+   ::before is the shade he throws on the cape, ::after grounds him at the bottom */
+.page-home .hx-hero .hero-portrait{background:none}
+.page-home .hx-hero .hero-portrait::before{content:"";position:absolute;inset:18% 0 0;background:radial-gradient(52% 58% at 52% 60%,rgba(18,1,4,.62),transparent 72%)}
+.page-home .hx-hero .hero-portrait::after{background:linear-gradient(0deg,rgba(18,2,5,.8) 0%,rgba(18,2,5,.3) 12%,transparent 30%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
+.page-home .hx-hero .hero-portrait > picture{position:relative;display:block;height:100%}
 @media (min-width:900px){
-  .page-home .hx-hero .hero-portrait{background:none}
-  .page-home .hx-hero .hero-portrait > picture{-webkit-mask-image:linear-gradient(90deg,transparent 1%,#000 26%);mask-image:linear-gradient(90deg,transparent 1%,#000 26%)}
-  .page-home .hx-hero .hero-portrait::after{background:linear-gradient(0deg,var(--black) 0%,rgba(8,8,9,.5) 14%,rgba(8,8,9,0) 34%);
-    -webkit-mask-image:linear-gradient(90deg,transparent 1%,#000 26%);mask-image:linear-gradient(90deg,transparent 1%,#000 26%)}
   .page-home .hx-hero .hx-lede{max-width:min(56ch,43vw)}
 }
 .page-home .hero-inner{padding-block:clamp(40px,6vw,72px) clamp(32px,4vw,48px)}
@@ -36,7 +34,7 @@
   display:flex;align-items:center;gap:14px;
   font-family:var(--font-head);font-weight:600;font-size:.8rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-2);
 }
-.page-home .hx-kicker-bar{width:40px;height:2px;background:linear-gradient(90deg,var(--red),var(--gold));transform-origin:0 50%;animation:hxBar .8s var(--ease) .1s both}
+.page-home .hx-kicker-bar{width:40px;height:2px;background:linear-gradient(90deg,var(--bone),var(--gold));transform-origin:0 50%;animation:hxBar .8s var(--ease) .1s both}
 @keyframes hxBar{from{transform:scaleX(0)}}
 
 .page-home .hx-title{
@@ -57,28 +55,25 @@
 .page-home .hero-copy .hx-alt,.page-home .hx-tanglish{animation:hxFade .9s var(--ease) .65s both}
 .page-home .hx-tanglish{margin-top:10px;font-family:var(--font-head);font-style:italic;color:rgba(246,215,122,.72);letter-spacing:.02em}
 
-/* ink wipe: two panels sweep off the portrait on load (the photo is already
-   painted underneath, so LCP is not delayed) */
-.page-home .hx-ink{position:absolute;top:0;right:0;bottom:0;width:46%;z-index:1;pointer-events:none}
-.page-home .hx-ink::before,.page-home .hx-ink::after{content:"";position:absolute;inset:0;transform-origin:100% 50%;animation:hxWipe .95s var(--ease) both}
-.page-home .hx-ink::before{background:var(--red-deep);animation-delay:.28s}
-.page-home .hx-ink::after{background:var(--black);animation-delay:.08s}
-@keyframes hxWipe{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+/* the cut: a dark panel and its gold edge slide off the portrait on a diagonal (the photo is
+   already painted underneath, so LCP is not delayed) */
+.page-home .hx-ink{position:absolute;top:0;right:0;bottom:0;width:46%;z-index:1;pointer-events:none;overflow:hidden}
+.page-home .hx-ink::before,.page-home .hx-ink::after{content:"";position:absolute;inset:0 -4% 0 -30%;transform:skewX(-14deg) translate3d(125%,0,0);animation:hxWipe .95s var(--ease) both}
+.page-home .hx-ink::before{background:linear-gradient(180deg,#fff3cf,var(--gold) 45%,var(--gold-deep));animation-delay:.16s}
+.page-home .hx-ink::after{background:#2a0509;animation-delay:.06s}
+@keyframes hxWipe{from{transform:skewX(-14deg)}to{transform:skewX(-14deg) translate3d(125%,0,0)}}
 
-/* the strike: a bristled red blade slashes in behind the headline on load,
-   then settles to a faint mark (screen blend, so it lights rather than covers) */
+/* the strike: a blade of light crosses behind the headline once, on load */
 .page-home .hx-strike{
   position:absolute;z-index:1;left:-8%;top:30%;width:70%;height:clamp(70px,11vw,170px);pointer-events:none;
-  background:linear-gradient(90deg,transparent,rgba(225,29,42,.55) 28%,rgba(255,64,76,.65) 58%,rgba(163,15,26,.45) 86%,transparent);
-  -webkit-mask:repeating-linear-gradient(-9deg,#000 0 2px,rgba(0,0,0,.55) 2px 4px);
-          mask:repeating-linear-gradient(-9deg,#000 0 2px,rgba(0,0,0,.55) 2px 4px);
-  clip-path:polygon(0 70%,100% 0,100% 22%,0 100%);mix-blend-mode:screen;opacity:.34;
+  background:linear-gradient(90deg,transparent,rgba(233,196,90,.6) 28%,rgba(255,243,207,.9) 58%,rgba(233,196,90,.5) 86%,transparent);
+  clip-path:polygon(0 70%,100% 0,100% 6%,0 78%);mix-blend-mode:screen;opacity:0;
   animation:hxStrike 1.15s cubic-bezier(.7,0,.2,1) .05s both;
 }
 @keyframes hxStrike{
-  0%  {clip-path:polygon(0 70%,0 70%,0 100%,0 100%);opacity:1}
+  0%  {clip-path:polygon(0 70%,0 70%,0 78%,0 78%);opacity:1}
   55% {opacity:1}
-  100%{clip-path:polygon(0 70%,100% 0,100% 22%,0 100%);opacity:.34}
+  100%{clip-path:polygon(0 70%,100% 0,100% 6%,0 78%);opacity:0}
 }
 
 /* credential bar along the bottom of the hero */
@@ -92,18 +87,26 @@
 .page-home .hx-trust-bar .hero-trust span::before{content:"";width:6px;height:6px;flex:0 0 6px;transform:rotate(45deg);background:var(--gold)}
 
 /* ---------- 03 · DISCIPLINES RIBBON ---------- */
+/* a black belt pulled tight across the page: rows of stitching, gold thread */
 .page-home .hx-ribbon{
-  position:relative;z-index:4;background:var(--red);border:0;
+  position:relative;z-index:4;border:0;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 9px,rgba(13,12,14,.9) 9px 13px) 0 7px/100% 1px no-repeat,
+    repeating-linear-gradient(90deg,transparent 0 9px,rgba(13,12,14,.9) 9px 13px) 0 calc(100% - 7px)/100% 1px no-repeat,
+    linear-gradient(rgba(233,196,90,.75),rgba(233,196,90,.75)) 0 7px/100% 1px no-repeat,
+    linear-gradient(rgba(233,196,90,.75),rgba(233,196,90,.75)) 0 calc(100% - 7px)/100% 1px no-repeat,
+    repeating-linear-gradient(180deg,rgba(255,255,255,.055) 0 1px,transparent 1px 8px),
+    linear-gradient(180deg,#232126,#0d0c0e 60%,#080709);
   transform:rotate(-2deg) scale(1.04);margin-block:clamp(10px,2.2vw,40px) 0;   /* tilted: keep its high corner off the credentials bar */
-  box-shadow:0 18px 40px -18px rgba(225,29,42,.6);
+  box-shadow:0 22px 44px -16px rgba(20,0,4,.85);
 }
-.page-home .hx-ribbon .marquee{gap:34px;padding:14px 0}
+.page-home .hx-ribbon .marquee{gap:34px;padding:16px 0}
 .page-home .hx-ribbon .marquee span{
   font-family:var(--font-display);font-size:clamp(1.5rem,3.2vw,2.5rem);letter-spacing:.02em;text-transform:uppercase;
-  color:var(--black);gap:34px;
+  color:var(--gold-2);gap:34px;
 }
-.page-home .hx-ribbon .marquee span.o{color:transparent;-webkit-text-stroke:1.4px var(--black)}
-.page-home .hx-ribbon .marquee span::after{content:"✦";color:var(--black);-webkit-text-stroke:0;font-size:.6em}
+.page-home .hx-ribbon .marquee span.o{color:transparent;-webkit-text-stroke:1.2px var(--bone)}
+.page-home .hx-ribbon .marquee span::after{content:"✦";color:var(--red);-webkit-text-stroke:0;font-size:.6em}
 
 /* ---------- 05 · DISCIPLINES (pinned horizontal rail) ---------- */
 .page-home .hx-arts{position:relative;padding-block:clamp(72px,10vw,120px) clamp(40px,6vw,72px)}
@@ -170,7 +173,7 @@
   transition:color .3s;
 }
 .page-home .hx-roll li:nth-child(even){color:transparent;-webkit-text-stroke:1.4px rgba(244,239,230,.85)}
-.page-home .hx-roll li:not(:last-child)::after{content:"/";margin-left:.5em;color:var(--red);-webkit-text-stroke:0}
+.page-home .hx-roll li:not(:last-child)::after{content:"/";margin-left:.5em;color:var(--gold);-webkit-text-stroke:0}
 .page-home .hx-roll li:hover{color:var(--gold-2);-webkit-text-stroke-color:var(--gold-2)}
 .page-home .hx-b2b{
   position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:280px;padding:30px;border-radius:24px;overflow:hidden;
@@ -186,20 +189,20 @@
 /* ---------- 07 · WHAT STUDENTS BUILD (word wall) ---------- */
 /* Words start dim and light up as the reader reaches them (home.js).
    Without JS or with reduced motion every word is simply lit. */
-.page-home .hx-build{background:linear-gradient(180deg,transparent,rgba(0,0,0,.35) 30%,rgba(0,0,0,.35) 70%,transparent)}
 .page-home .hx-wall{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:.08em 0;margin-top:clamp(32px,5vw,56px)}
-/* a small red diamond between words, so neighbours in the same colour never run together */
+/* a small gold diamond between words, so neighbours in the same colour never run together */
 .page-home .hx-w:not(:last-child)::after{
   content:"";display:inline-block;width:.16em;height:.16em;margin:0 .34em;vertical-align:.3em;
-  transform:rotate(45deg);background:var(--red);opacity:.85;
+  transform:rotate(45deg);background:var(--gold);opacity:.9;
 }
 .page-home .hx-w{
   font-family:var(--font-display);text-transform:uppercase;font-size:clamp(2rem,5.6vw,4.8rem);line-height:1.02;
   color:var(--bone);transition:color .5s var(--ease),text-shadow .5s var(--ease);
 }
 .page-home .hx-w:nth-child(4n+2).lit,.page-home .hx-w:nth-child(4n+2){color:var(--gold-2)}
-:where(html.js) .page-home .hx-wall.is-live .hx-w:not(.lit){color:rgba(244,239,230,.1)}
-.page-home .hx-w.lit:nth-child(7n+3){color:var(--red);text-shadow:0 0 34px rgba(225,29,42,.35)}
+:where(html.js) .page-home .hx-wall.is-live .hx-w:not(.lit){color:rgba(255,240,224,.3)}
+.page-home .hx-w:nth-child(7n+3),.page-home .hx-w.lit:nth-child(7n+3){color:transparent;-webkit-text-stroke:1.6px var(--bone)}
+:where(html.js) .page-home .hx-wall.is-live .hx-w:nth-child(7n+3):not(.lit){-webkit-text-stroke-color:rgba(255,240,224,.3)}
 
 /* ---------- 08 · TRAINING METHOD (scroll story) ---------- */
 .page-home .hx-method-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,7vw,110px)}
@@ -209,7 +212,7 @@
   perspective:600px;
 }
 .page-home .hx-bignum span:first-child{color:transparent;-webkit-text-stroke:2px rgba(233,196,90,.55)}
-.page-home .hx-bignum-d{display:inline-block;background:linear-gradient(180deg,var(--gold-2),var(--red) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;transform-origin:50% 100%}
+.page-home .hx-bignum-d{display:inline-block;background:linear-gradient(180deg,#fff3cf,var(--gold-2) 40%,#d09a2c);-webkit-background-clip:text;background-clip:text;color:transparent;transform-origin:50% 100%}
 .page-home .hx-bignum-d.flip{animation:hxFlip .6s var(--ease)}
 @keyframes hxFlip{from{transform:rotateX(-80deg) translateY(12%);opacity:0}}
 .page-home .hx-method-rail{height:3px;background:var(--hair);margin-top:26px;max-width:320px;border-radius:3px;overflow:hidden}
@@ -226,7 +229,6 @@
 .page-home .hx-step p{color:var(--mist);font-size:1.08rem;line-height:1.7;max-width:44ch}
 
 /* ---------- 09 · PARENTS + BELT STACK ---------- */
-.page-home .hx-parents{background:linear-gradient(180deg,rgba(0,0,0,.3),transparent)}
 .page-home .hx-parents-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,90px);align-items:center}
 .page-home .hx-parents .parent-points{margin-top:26px}
 .page-home .hx-belts{
@@ -246,8 +248,8 @@
   content:"";position:absolute;right:-10px;top:50%;width:28px;height:28px;border-radius:5px;transform:translateY(-50%) rotate(8deg);
   background:var(--c);box-shadow:0 4px 10px -4px rgba(0,0,0,.9),inset 0 0 0 1px rgba(0,0,0,.18);
 }
-.page-home .hx-belt em{font-style:normal;font-family:var(--font-head);font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:rgba(0,0,0,.6)}
-.page-home .hx-belt:nth-child(n+5) em{color:rgba(255,255,255,.75)}
+.page-home .hx-belt em{font-style:normal;font-family:var(--font-head);font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#120503}
+.page-home .hx-belt:nth-child(n+5) em{color:#fff}
 .page-home .hx-belt:last-child{box-shadow:inset 0 -3px 0 rgba(0,0,0,.2),inset 0 0 0 1px rgba(233,196,90,.35),0 6px 14px -8px rgba(0,0,0,.8)}
 .page-home .hx-belt:last-child::before{content:"";position:absolute;right:26px;top:6px;bottom:6px;width:26px;background:var(--gold);border-radius:2px}
 .page-home .hx-belts figcaption{margin-top:24px;font-family:var(--font-head);letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;color:var(--gold-2)}
@@ -265,7 +267,8 @@
   .page-home .hx-hero{display:block;min-height:0}
   .page-home .hx-hero .hero-portrait{position:relative;width:100%;max-width:none;aspect-ratio:auto;height:min(60svh,560px);max-height:none;margin:0}
   .page-home .hx-hero .hero-portrait img{object-position:50% 18%}
-  .page-home .hx-hero .hero-portrait::after{background:linear-gradient(0deg,var(--black) 4%,rgba(8,8,9,.75) 22%,rgba(8,8,9,0) 52%)}
+  .page-home .hx-hero .hero-portrait > picture{-webkit-mask-image:linear-gradient(#000 60%,transparent 97%);mask-image:linear-gradient(#000 60%,transparent 97%)}
+  .page-home .hx-hero .hero-portrait::after{display:none}
   .page-home .hx-ink{left:0;width:auto;bottom:auto;height:min(60svh,560px)}
   .page-home .hx-hero .fx-badges,.page-home .hx-hero .fx-arena{display:none}
   .page-home .hx-strike{top:calc(min(60svh,560px) - 120px);left:-10%;width:120%;height:96px}   /* copy overlaps the photo here */

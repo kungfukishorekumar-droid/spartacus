@@ -61,23 +61,8 @@ body{
    This file loads async; anything here that changes layout makes the page jump
    when it arrives late. Keep this file to colour, motion and decoration. */
 
-/* ---------- 03 · ANIMATED BACKGROUND ---------- */
-/* Fixed, GPU-only (transform/opacity), sits behind all content. */
-body::before{
-  content:"";position:fixed;inset:-25vmax;z-index:-2;pointer-events:none;
-  background:
-    radial-gradient(38vmax 32vmax at 18% 12%,rgba(225,29,42,.20),transparent 62%),
-    radial-gradient(34vmax 30vmax at 82% 26%,rgba(233,196,90,.13),transparent 64%),
-    radial-gradient(40vmax 34vmax at 50% 92%,rgba(225,29,42,.11),transparent 66%);
-  filter:blur(28px);
-  animation:aurora 26s var(--e-smooth) infinite alternate;
-  will-change:transform;
-}
-@keyframes aurora{
-  0%  {transform:translate3d(0,0,0) scale(1) rotate(0deg)}
-  50% {transform:translate3d(2.5%,-2%,0) scale(1.09) rotate(1.2deg)}
-  100%{transform:translate3d(-2%,2.5%,0) scale(1.04) rotate(-1.2deg)}
-}
+/* ---------- 03 · BACKGROUND GRAIN ---------- */
+/* the background itself: body::before in styles.css (still), belt3d.js (3D) */
 /* fine film grain — kills gradient banding, adds premium texture */
 body::after{
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
@@ -104,7 +89,7 @@ body::after{
 .btn:hover::before,.btn:focus-visible::before{left:135%}
 .btn:hover{filter:saturate(1.08) brightness(1.04)}
 .btn:active{transform:translateY(1px) scale(.965);transition-duration:.09s}
-.btn-primary:hover{transform:translateY(-3px) scale(1.022);box-shadow:0 24px 48px -12px var(--red-glow),0 0 0 1px rgba(255,255,255,.09) inset}
+.btn-primary:hover{transform:translateY(-3px) scale(1.022);box-shadow:0 24px 48px -12px rgba(20,0,4,.75),0 0 0 1px rgba(255,255,255,.2) inset}
 .btn-gold:hover{transform:translateY(-3px) scale(1.022);box-shadow:0 24px 48px -12px rgba(233,196,90,.6)}
 .btn-wa:hover{transform:translateY(-3px) scale(1.022);box-shadow:0 24px 48px -12px rgba(37,211,102,.6)}
 .btn-ghost:hover{transform:translateY(-3px) scale(1.015);background:rgba(233,196,90,.09);box-shadow:0 16px 34px -16px rgba(233,196,90,.5)}
@@ -121,8 +106,8 @@ body::after{
 /* breathing pulse on the single most important CTA */
 .btn-primary.btn-pulse{animation:pulseGlow 2.8s var(--e-smooth) infinite}
 @keyframes pulseGlow{
-  0%,100%{box-shadow:0 14px 30px -10px var(--red-glow),0 0 0 0 rgba(225,29,42,.5)}
-  50%    {box-shadow:0 18px 38px -10px var(--red-glow),0 0 0 14px rgba(225,29,42,0)}
+  0%,100%{box-shadow:0 14px 30px -10px rgba(20,0,4,.7),0 0 0 0 rgba(246,215,122,.55)}
+  50%    {box-shadow:0 18px 38px -10px rgba(20,0,4,.7),0 0 0 14px rgba(246,215,122,0)}
 }
 /* mobile sticky bar buttons */
 .mobile-bar .btn:active{transform:scale(.955)}
@@ -176,7 +161,7 @@ header#top.sp-hide{transform:translateY(-102%)}          /* hides scrolling down
 /* touch devices get the full 44px target; mice keep the compact chip */
 .blog-chip:hover,.blog-subchip:hover{transform:translateY(-2px)}
 .blog-chip:active,.blog-subchip:active{transform:scale(.95)}
-.blog-chip.active{box-shadow:0 10px 24px -12px var(--red-glow)}
+.blog-chip.active{box-shadow:0 10px 24px -12px rgba(20,0,4,.8)}
 /* benefit tiles + trust pills */
 .benefit,.hero-trust span{transition:transform var(--t-mid) var(--e-spring),border-color var(--t-mid),background var(--t-mid)}
 .benefit:hover{transform:translateY(-4px) scale(1.03);border-color:rgba(233,196,90,.45)}
@@ -300,7 +285,6 @@ textarea:focus-visible,[tabindex]:focus-visible{
   }
   html{scroll-behavior:auto}
   .reveal,[data-anim],.blog-grid > *,.g-grid > *,.hero-copy > *{opacity:1!important;transform:none!important}
-  body::before{animation:none}
   .eyebrow::after,.gold-text{animation:none}
   .gold-text{-webkit-text-fill-color:var(--gold-2);color:var(--gold-2)}
 }
@@ -308,7 +292,6 @@ textarea:focus-visible,[tabindex]:focus-visible{
 /* Small screens: calmer motion, bigger targets */
 @media (max-width:640px){
   .card:hover,.prog-card:hover,.blog-card:hover{transform:translateY(-3px)}
-  body::before{filter:blur(38px);opacity:.85}
 }
 
 /* TOC active section (set by ux.js scroll-spy) */

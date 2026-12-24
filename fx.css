@@ -99,8 +99,8 @@
 /* nav "Book Trial" gets a permanent soft heartbeat so the CTA never disappears */
 .nav-cta .btn-primary{animation:gradShift 8s var(--e-smooth) infinite,ctaBeat 3.6s var(--e-smooth) infinite}
 @keyframes ctaBeat{     /* keeps the 3D edge (section 25) while it pulses */
-  0%,100%{box-shadow:0 var(--edge,5px) 0 #7d0a14,0 14px 30px -10px var(--red-glow),0 0 0 0 rgba(225,29,42,.45)}
-  55%    {box-shadow:0 var(--edge,5px) 0 #7d0a14,0 18px 36px -10px var(--red-glow),0 0 0 12px rgba(225,29,42,0)}
+  0%,100%{box-shadow:0 var(--edge,5px) 0 #8c6414,0 14px 30px -10px rgba(20,0,4,.7),0 0 0 0 rgba(246,215,122,.5)}
+  55%    {box-shadow:0 var(--edge,5px) 0 #8c6414,0 18px 36px -10px rgba(20,0,4,.7),0 0 0 12px rgba(246,215,122,0)}
 }
 
 /* ---------- 16 · IMAGE REVEALS ---------- */
@@ -314,20 +314,21 @@
 .btn:not(.burger):hover{--lift:-3px;--edge:7px;--bs:1.02}
 .btn:not(.burger):active{--lift:4px;--edge:1px;--bs:1}
 .btn-primary,.btn-primary:hover,.btn-primary:active{
-  box-shadow:0 var(--edge) 0 #7d0a14,0 calc(var(--edge) + 12px) 28px -10px var(--red-glow),
-             inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.18);
+  box-shadow:0 var(--edge) 0 #8c6414,0 calc(var(--edge) + 12px) 28px -10px rgba(20,0,4,.75),
+             inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(0,0,0,.14);
+  text-shadow:0 1px 0 rgba(255,255,255,.35);
 }
 .btn-gold,.btn-gold:hover,.btn-gold:active{
-  box-shadow:0 var(--edge) 0 #8c6414,0 calc(var(--edge) + 12px) 28px -12px rgba(233,196,90,.5),
-             inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.14);
-  text-shadow:0 1px 0 rgba(255,255,255,.3);
+  box-shadow:0 var(--edge) 0 #050304,0 calc(var(--edge) + 12px) 28px -12px rgba(0,0,0,.8),
+             inset 0 0 0 1.5px rgba(233,196,90,.6),inset 0 2px 0 rgba(255,255,255,.12);
 }
 .btn-wa,.btn-wa:hover,.btn-wa:active{
   box-shadow:0 var(--edge) 0 #0b6a4c,0 calc(var(--edge) + 12px) 28px -12px rgba(37,211,102,.45),
-             inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.16);
+             inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(0,0,0,.14);
+  text-shadow:0 1px 0 rgba(255,255,255,.28);
 }
 .btn-ghost,.btn-ghost:hover,.btn-ghost:active{
-  box-shadow:0 var(--edge) 0 rgba(233,196,90,.2),0 calc(var(--edge) + 10px) 24px -14px rgba(0,0,0,.85);
+  box-shadow:0 var(--edge) 0 rgba(233,196,90,.32),0 calc(var(--edge) + 10px) 24px -14px rgba(0,0,0,.85);
 }
 /* the gloss becomes a highlight that follows the pointer (rests at the top) */
 .btn:not(.btn-ghost)::after{

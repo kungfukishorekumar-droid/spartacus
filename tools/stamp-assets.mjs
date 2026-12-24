@@ -17,7 +17,7 @@ import { execFileSync } from "node:child_process";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ASSETS = ["styles.css", "blog.css", "ux.css", "fx.css", "app.js", "blog.js",
-                "blog-lead.js", "ux.js", "fx.js", "analytics.js", "track.js", "site-base.js", "ink.css", "home.css", "ink.js", "blog-render.js", "arena3d.css", "arena3d.js", "hall3d.css", "hall3d.js"];
+                "blog-lead.js", "ux.js", "fx.js", "analytics.js", "track.js", "site-base.js", "ink.css", "home.css", "ink.js", "blog-render.js", "arena3d.css", "arena3d.js", "belt3d.css", "belt3d.js"];
 
 const vers = {};
 for (const a of ASSETS) {

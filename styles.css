@@ -19,7 +19,7 @@
   --line:rgba(255,255,255,.08);
   --red:#e11d2a;--red-deep:#a30f1a;--red-glow:rgba(225,29,42,.45);
   --gold:#e9c45a;--gold-2:#f6d77a;--gold-deep:#b6892b;
-  --white:#fff;--mist:#cfcfd4;--muted:#9a9aa3;
+  --white:#fff;--mist:#ece3df;--muted:#c4b6b3;
   --blue:#2da6e0;
   --radius:18px;--radius-sm:12px;--shadow:0 30px 60px -25px rgba(0,0,0,.8);--maxw:1180px;
   --font-display:'Anton','Anton Fallback',Impact,sans-serif;--font-serif:'Oswald','Oswald Fallback',Georgia,serif;--font-head:'Oswald','Oswald Fallback',sans-serif;
@@ -27,19 +27,18 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--font-body);background:var(--black);color:var(--white);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-top:74px}
+body{font-family:var(--font-body);background:#2a0509;color:var(--white);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-top:74px}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:0}
 section{position:relative}
-/* inset matches ux.css's aurora layer exactly: ux.css loads async, and if it
-   arrived after first paint a changed box here was scored as a 0.25 layout shift */
-body::before{content:"";position:fixed;inset:-25vmax;z-index:-2;
+/* The still red cape: what shows until the 3D belt is ready, and always without it (belt3d.js). */
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:
-    radial-gradient(1200px 600px at 80% -10%, rgba(225,29,42,.16), transparent 60%),
-    radial-gradient(900px 500px at -10% 20%, rgba(45,166,224,.07), transparent 55%),
-    radial-gradient(800px 800px at 50% 120%, rgba(233,196,90,.08), transparent 60%),
-    var(--black);}
+    radial-gradient(70vmax 52vmax at 66% 22%,rgba(222,26,38,.72),transparent 68%),
+    radial-gradient(60vmax 46vmax at 6% 96%,rgba(150,14,26,.75),transparent 66%),
+    linear-gradient(152deg,transparent 30%,rgba(255,96,84,.10) 38%,transparent 47%,rgba(0,0,0,.24) 58%,transparent 70%),
+    linear-gradient(160deg,#6d0b16,#3a060d 55%,#1e0408)}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(18px,5vw,32px)}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-serif);text-transform:uppercase;letter-spacing:.18em;font-size:.76rem;font-weight:700;color:var(--gold-2);padding:8px 16px;border:1px solid rgba(233,196,90,.3);border-radius:50px;background:rgba(233,196,90,.06)}
 .eyebrow.red{color:#ff8088;border-color:rgba(225,29,42,.35);background:rgba(225,29,42,.08)}
@@ -47,7 +46,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:400;letter-spacing:.01em;li
 .section-title{font-size:clamp(2rem,6vw,3.4rem);margin:18px 0 12px}
 .section-sub{font-family:var(--font-body);color:var(--mist);max-width:660px;font-size:1.02rem}
 .section-head{text-align:center;margin:0 auto clamp(34px,6vw,56px);display:flex;flex-direction:column;align-items:center}
-.gold-text{background:linear-gradient(180deg,#fff4d6 0%,#f6d77a 42%,#e3bd52 62%,#c79a36 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}.red-text{color:#ff5a66}.blue-text{color:var(--blue)}
+.gold-text{background:linear-gradient(180deg,#fff6dd 0%,#f9dd88 42%,#eec85f 64%,#dcab43 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}.red-text{color:#ff5a66}.blue-text{color:var(--blue)}
 .tanglish{font-style:italic;color:var(--gold-2);font-family:var(--font-head);font-weight:500}
 .pad{padding:clamp(60px,9vw,110px) 0}
 
@@ -65,13 +64,14 @@ h1,h2,h3{font-family:var(--font-display);font-weight:400;letter-spacing:.01em;li
 /* ============================ BUTTONS ============================ */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--font-head);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.95rem;padding:15px 26px;border-radius:50px;transition:transform .25s ease,box-shadow .25s ease,filter .25s ease;position:relative;white-space:nowrap}
 .btn:active{transform:translateY(1px) scale(.99)}
-.btn-primary{background:linear-gradient(135deg,var(--red),var(--red-deep));color:#fff;box-shadow:0 14px 30px -10px var(--red-glow),inset 0 1px 0 rgba(255,255,255,.25)}
-.btn-primary:hover{transform:translateY(-3px);box-shadow:0 22px 44px -12px var(--red-glow),inset 0 1px 0 rgba(255,255,255,.3)}
-.btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold-deep));color:#1a1303;box-shadow:0 14px 30px -12px rgba(233,196,90,.5),inset 0 1px 0 rgba(255,255,255,.4)}
+/* main action: gold, the one colour the red-and-blue cape never uses. Second action: black with a gold rim. */
+.btn-primary{background:linear-gradient(135deg,#ffe79c,var(--gold) 48%,#cf9c33);color:#1d0a05;box-shadow:0 14px 30px -10px rgba(20,0,4,.7),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 22px 44px -12px rgba(20,0,4,.75),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn-gold{background:linear-gradient(135deg,#2a2326,#0e0b0d);color:var(--gold-2);box-shadow:0 14px 30px -12px rgba(0,0,0,.7),inset 0 0 0 1.5px rgba(233,196,90,.6)}
 .btn-gold:hover{transform:translateY(-3px)}
-.btn-wa{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;box-shadow:0 14px 30px -12px rgba(37,211,102,.5),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn-wa{background:linear-gradient(135deg,#4bea86,#25d366 46%,#1cb573);color:#04200f;box-shadow:0 14px 30px -12px rgba(37,211,102,.5),inset 0 1px 0 rgba(255,255,255,.3)}
 .btn-wa:hover{transform:translateY(-3px)}
-.btn-ghost{background:rgba(255,255,255,.04);color:#fff;border:1px solid var(--line)}
+.btn-ghost{background:rgba(18,5,8,.62);color:#fff;border:1px solid rgba(246,215,122,.42)}
 .btn-ghost:hover{border-color:var(--gold);color:var(--gold-2);transform:translateY(-3px)}
 .btn-sm{padding:11px 18px;font-size:.82rem}.btn-block{width:100%}
 .btn{overflow:hidden}
@@ -197,7 +197,7 @@ section[id],[id]{scroll-margin-top:84px}
 .split-media .ph svg{width:110px;height:110px;opacity:.5;margin-bottom:12px}
 .split-media .ph small{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);margin-top:6px}
 .hl-row{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
-.hl-row span{font-family:var(--font-head);font-size:.76rem;letter-spacing:.04em;text-transform:uppercase;color:var(--gold-2);background:rgba(233,196,90,.08);border:1px solid rgba(233,196,90,.25);padding:7px 12px;border-radius:50px}
+.hl-row span{font-family:var(--font-head);font-size:.76rem;letter-spacing:.04em;text-transform:uppercase;color:var(--gold-2);background:rgba(18,5,8,.62);border:1px solid rgba(233,196,90,.4);padding:7px 12px;border-radius:50px}
 
 /* Gallery */
 .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -229,7 +229,7 @@ section[id],[id]{scroll-margin-top:84px}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .field{margin-bottom:14px}.field.full{grid-column:1/-1}
 .field label{display:block;font-family:var(--font-head);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-2);margin-bottom:7px}
-.field label .req{color:var(--red)}
+.field label .req{color:#ff7d86}
 .field input,.field select,.field textarea{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:10px;padding:13px 14px;color:#fff;font-family:var(--font-body);font-size:.95rem;transition:.25s}
 .field input::placeholder,.field textarea::placeholder{color:#6c6c75}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(233,196,90,.15);background:rgba(0,0,0,.5)}
@@ -491,19 +491,19 @@ body:has(.hx-final-card) footer .foot-grid{margin-top:clamp(48px,7vw,80px)}
 #sp-cursor.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(233,196,90,.12);border-color:var(--gold-2)}
 #sp-cursor.off{opacity:0}
 
-/* ---- page transitions: walk through into the next room ----
-   Cross-document View Transitions (no JS). The old page rushes past the
-   visitor while the new one arrives from further down the hall. Header and
+/* ---- page transitions: one cut of the sword ----
+   Cross-document View Transitions (no JS). A diagonal edge crosses the
+   screen; the old page falls away on one side, the new one stands on the
+   other, and the gap between them is the gold of the blade. Header and
    WhatsApp button keep their own names and stay put. */
 @view-transition{navigation:auto}
 header#top{view-transition-name:site-header}
 .wa-float{view-transition-name:wa-float}
-::view-transition-image-pair(root){background:#0a0a0b}
-::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation-timing-function:cubic-bezier(.7,0,.2,1)}
-::view-transition-old(root){animation:vtOldWipe .55s both}
-::view-transition-new(root){animation:vtNewWipe .62s .1s both}
-@keyframes vtOldWipe{to{transform:scale(1.5);opacity:0}}
-@keyframes vtNewWipe{from{transform:scale(.8);opacity:0}}
+::view-transition-image-pair(root){background:linear-gradient(180deg,#fff3cf,var(--gold,#e9c45a) 45%,#b6892b)}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation:vtOld .62s cubic-bezier(.76,0,.2,1) both}
+::view-transition-new(root){animation-name:vtNew}
+@keyframes vtOld{from{clip-path:polygon(-40% 0,136% 0,104% 100%,-40% 100%)}to{clip-path:polygon(-40% 0,-6% 0,-38% 100%,-40% 100%);transform:translate3d(-5%,0,0)}}
+@keyframes vtNew{from{clip-path:polygon(calc(136% + 9px) 0,140% 0,140% 100%,calc(104% + 9px) 100%)}to{clip-path:polygon(calc(-6% + 9px) 0,140% 0,140% 100%,calc(-38% + 9px) 100%)}}
 @media (prefers-reduced-motion:reduce){
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
   .drawer{transition:none}.drawer .drawer-nav a,.drawer-foot{transition:none}
