@@ -1,0 +1,58 @@
+/* ============================================================
+   SPARTACUS — ARENA 3D  (pairs with arena3d.js)
+   Loaded async: everything here is absolutely positioned or paint-only,
+   so arriving late can never move the page. Until a stage has drawn its
+   first frame (.a3-live) the original flat icon is what the visitor sees.
+   ============================================================ */
+.a3-cv{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .4s cubic-bezier(.22,1,.36,1)}
+.a3-live > .a3-cv{opacity:1}
+[data-a3] > svg{transition:opacity .35s,transform .7s}
+.a3-live[data-a3] > svg{opacity:0}
+
+/* ---------- discipline cards (home) ---------- */
+.page-home .hx-art-tag{position:relative;z-index:1}
+.page-home .hx-art-fig[data-a3]{position:relative;min-height:210px}
+.page-home .hx-arts.is-pinned .hx-art-fig[data-a3]{min-height:min(210px,24vh)}
+.page-home .hx-art-fig > .a3-cv{inset:-34px -22px -8px;width:calc(100% + 44px);height:calc(100% + 42px)}
+/* the pool of light each object stands in */
+.page-home .hx-art-fig[data-a3]::before,.ink .ink-prog-art[data-a3]::before{
+  content:"";position:absolute;left:18%;right:18%;bottom:4%;height:16%;border-radius:50%;opacity:0;transition:opacity .4s;
+  background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);filter:blur(6px);
+}
+.a3-live[data-a3]::before{opacity:1!important}
+
+/* ---------- programs: drag to turn ---------- */
+.ink .ink-prog-art[data-a3-drag]{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ink .ink-prog-art.is-drag{cursor:grabbing}
+.ink .ink-prog-art .hx-art-tag{z-index:1}
+.ink .ink-prog-art.a3-live[data-a3-drag]::after{
+  content:"Drag to turn";position:absolute;right:16px;bottom:14px;
+  font-family:var(--font-head);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mist);transition:opacity .3s;
+}
+.ink .ink-prog-art.is-drag::after{opacity:0}
+
+/* ---------- gallery tiles ---------- */
+.ink .ink-g-art[data-a3]{perspective:none}
+.ink .ink-g-art > .a3-cv{inset:2px 0 auto;height:calc(100% - 70px)}
+.ink .ink-g-art[data-a3] > span{position:relative;z-index:1;margin-top:auto}
+
+/* ---------- home hero: the straight sword ---------- */
+.a3-hero{position:absolute;z-index:1;pointer-events:none;left:50%;top:-2%;width:24%;height:59%}
+
+/* ---------- inner page headers: one object on the right ---------- */
+.a3-side{position:absolute;z-index:0;pointer-events:none;right:max(0px,calc((100vw - var(--maxw)) / 2 - 20px));top:4%;bottom:4%;width:min(40%,520px)}
+.ink .ink-hero-in{z-index:1}
+@media (min-width:900px){.a3-side-slim{width:22%;right:max(0px,calc((100vw - var(--maxw)) / 2 - 50px))}}
+/* ---------- final call: the helmet ---------- */
+.a3-final{position:absolute;z-index:0;pointer-events:none;right:1%;top:4%;bottom:4%;width:36%}
+@media (min-width:900px){
+  .ink .hx-final-card:has(.a3-final){text-align:left}
+  .ink .hx-final-card:has(.a3-final) > :not(.a3-final):not(.hx-final-bg){max-width:60%;margin-inline:0;justify-content:flex-start;position:relative;z-index:1}
+}
+@media (max-width:899px){
+  .a3-hero{left:auto;right:-3%;top:0;width:38%;height:min(48svh,450px)}
+  .a3-side{width:46%;right:-8%;top:0;bottom:auto;height:min(66vw,320px);opacity:.9}
+  .a3-side-short{height:min(38vw,230px);right:0;top:3%}
+  .a3-final{position:relative;right:auto;top:auto;bottom:auto;width:100%;height:270px;margin:-8px 0 14px}
+}
+@media (prefers-reduced-motion:reduce){.a3-cv,[data-a3] > svg{transition:none}}

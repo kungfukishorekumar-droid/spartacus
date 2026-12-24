@@ -1,0 +1,11 @@
+/* ============================================================
+   SPARTACUS — THE BELT (pairs with belt3d.js)
+   Loaded async, so paint only: nothing here may change layout.
+   Everything but the canvas waits for html.belt-on (first frame drawn);
+   until then, and without 3D, the still cape in styles.css is the background.
+   ============================================================ */
+#belt3d{opacity:0;transition:opacity .5s ease}
+#belt3d.on{opacity:1;visibility:visible!important}
+
+/* the still cape would only be painted underneath */
+.belt-on body::before,.belt-on body::after{display:none}
